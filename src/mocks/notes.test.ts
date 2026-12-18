@@ -31,3 +31,37 @@ describe("getMockNotesPage", () => {
     expect(garbage.data.map((n) => n.id)).toEqual(first.data.map((n) => n.id));
   });
 });
+
+describe("mock note detail, likes and create", () => {
+  it("serves details with images and hides other people's drafts", async () => {
+    const { createMockNote, getMockNote, registerMockUpload } = await import("@/mocks/notes");
+    const first = MOCK_NOTES[0].note;
+    const detail = await getMockNote(first.id, null);
+    expect(detail.images.length).toBeGreaterThan(0);
+    expect(detail.topic?.slug).toBe("travel");
+
+    registerMockUpload("u1", { url: "blob:1", width: 1080, height: 1440 });
+    const author = { id: 99, username: "ban.moi", name: "Bạn Mới", avatar_url: null };
+    const draft = await createMockNote(
+      { title: "Nháp", content: "", published: false, topic: "food", image_ids: ["u1"] },
+      author
+    );
+    expect(draft.cover).toEqual({ url: "blob:1", width: 1080, height: 1440 });
+    expect((await getMockNote(draft.id, 99)).title).toBe("Nháp");
+    await expect(getMockNote(draft.id, null)).rejects.toMatchObject({
+      response: { status: 404 },
+    });
+  });
+
+  it("likes idempotently", async () => {
+    const { setMockLike } = await import("@/mocks/notes");
+    const note = MOCK_NOTES[1].note;
+    const liked = await setMockLike(note.id, true);
+    expect(liked).toEqual({ liked: true, likes_count: note.likes_count + 1 });
+    expect(await setMockLike(note.id, true)).toEqual(liked);
+    expect(await setMockLike(note.id, false)).toEqual({
+      liked: false,
+      likes_count: note.likes_count,
+    });
+  });
+});

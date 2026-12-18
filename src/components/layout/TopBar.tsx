@@ -5,13 +5,14 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 
 // import component
+import { AccountMenu } from "@/components/account/AccountMenu";
 import { LogoMark } from "@/components/brand/Logo";
-import { PlusIcon, SearchIcon, UserIcon } from "@/components/icons";
+import { PlusIcon, SearchIcon } from "@/components/icons";
 import { ButtonLink } from "@/components/ui/Button";
 
 /**
  * Sticky top bar.
- * - Desktop: search field + "Tạo note" + profile shortcut.
+ * - Desktop: search field + "Tạo note" + account menu (or "Đăng nhập").
  * - Mobile: logo + name + search shortcut (navigation lives in the bottom tab bar).
  */
 export const TopBar = () => {
@@ -48,13 +49,7 @@ export const TopBar = () => {
           <PlusIcon size={18} />
           {t("create")}
         </ButtonLink>
-        <Link
-          href="/me"
-          aria-label={t("myProfile")}
-          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-tint text-brand-deep hover:text-brand-deep"
-        >
-          <UserIcon size={20} />
-        </Link>
+        <AccountMenu />
       </header>
 
       <header className="sticky top-0 z-30 flex h-14 items-center gap-2 bg-white pl-4 pr-2 md:hidden">

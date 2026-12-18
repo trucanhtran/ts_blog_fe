@@ -1,7 +1,5 @@
 import { screen, within } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
-
-vi.mock("next/navigation", () => ({ usePathname: () => "/" }));
+import { describe, expect, it } from "vitest";
 
 import { AppShell } from "@/components/layout/AppShell";
 import { renderWithIntl } from "@/test/render";

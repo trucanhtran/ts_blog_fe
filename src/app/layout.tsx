@@ -4,6 +4,9 @@ import { Be_Vietnam_Pro } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages } from "next-intl/server";
 
+// import component
+import { Providers } from "@/components/providers/Providers";
+
 // import styles
 import "@/app/globals.css";
 
@@ -83,7 +86,7 @@ const RootLayout = async ({
     <html lang={locale} className={beVietnamPro.variable}>
       <body className="min-h-screen">
         <NextIntlClientProvider locale={locale} messages={messages}>
-          {children}
+          <Providers>{children}</Providers>
         </NextIntlClientProvider>
       </body>
     </html>

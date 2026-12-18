@@ -1,6 +1,6 @@
 // import next
 import Link from "next/link";
-import type { ButtonHTMLAttributes, ComponentProps } from "react";
+import type { ButtonHTMLAttributes, ComponentProps, Ref } from "react";
 
 // import lib
 import { cn } from "@/lib/cn";
@@ -40,7 +40,8 @@ export const buttonClasses = ({
 }: ButtonStyleOptions = {}): string =>
   cn(BASE, VARIANTS[variant], SIZES[size], fullWidth && "w-full");
 
-export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & ButtonStyleOptions;
+export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> &
+  ButtonStyleOptions & { ref?: Ref<HTMLButtonElement> };
 
 export const Button = ({
   variant,

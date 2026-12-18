@@ -1,8 +1,21 @@
-// Mock feed used while the API has no media/likes yet (NEXT_PUBLIC_USE_MOCKS !== "false").
-// Shapes match `Paginated<Note>` exactly so swapping to the real API is a one-line change.
+// Mock data for NEXT_PUBLIC_USE_MOCKS !== "false": the feed, note details, likes and the
+// notes you create. Shapes match the API exactly so switching to it changes no UI code.
+// State (likes, created and deleted notes) lives in memory for the browser tab.
 
+import { mockApiError, mockDelay } from "@/mocks/delay";
+import { placeholderImageUrl } from "@/mocks/placeholder";
+import { topicItem } from "@/mocks/topics";
 import type { Paginated } from "@/types/api";
-import type { FeedTab, Note, Topic } from "@/types/note";
+import type {
+  FeedTab,
+  LikeResult,
+  Note,
+  NoteDetail,
+  NoteImage,
+  NoteInput,
+  Topic,
+  TopicSlug,
+} from "@/types/note";
 import type { Author } from "@/types/user";
 
 const AUTHORS: Author[] = [
@@ -26,7 +39,7 @@ type Seed = [
   authorId: number,
   likes: number,
   ratio: number | null,
-  topic: Topic,
+  topic: TopicSlug,
   excerpt?: string,
 ];
 
@@ -73,7 +86,7 @@ const authorById = new Map(AUTHORS.map((a) => [a.id, a]));
 
 interface MockNote {
   note: Note;
-  topic: Topic;
+  topic: TopicSlug;
 }
 
 const buildMockNotes = (): MockNote[] => {
@@ -92,6 +105,7 @@ const buildMockNotes = (): MockNote[] => {
           content,
           summary: content.length > 100 ? `${content.slice(0, 99)}…` : content,
           published: true,
+          topic: topicItem(topic),
           cover:
             ratio === null ? null : { url: null, width: 1080, height: Math.round(1080 * ratio) },
           author: authorById.get(authorId) ?? AUTHORS[0],
@@ -109,6 +123,44 @@ const buildMockNotes = (): MockNote[] => {
 };
 
 export const MOCK_NOTES: readonly MockNote[] = buildMockNotes();
+
+// --- In-memory state (mock mode only) -------------------------------------------------
+
+const created: MockNote[] = [];
+const deleted = new Set<number>();
+const likeOverrides = new Map<number, LikeResult>();
+const uploads = new Map<string, NoteImage>();
+let nextId = 1000;
+
+const withState = (note: Note): Note => {
+  const like = likeOverrides.get(note.id);
+  return like ? { ...note, ...like } : note;
+};
+
+/** Every mock note, newest first: notes created in this tab, then the seed feed. */
+const allNotes = (): MockNote[] =>
+  [...created, ...MOCK_NOTES].filter((n) => !deleted.has(n.note.id));
+
+/** Remember an uploaded image so a note created from its signed id can show it. */
+export const registerMockUpload = (signedId: string, image: NoteImage): void => {
+  uploads.set(signedId, image);
+};
+
+const RATIOS = [1.33, 1.25, 1, 1.5, 0.75, 1.2];
+
+const imagesFor = (note: Note): NoteImage[] => {
+  if (!note.cover) return [];
+  const count = 1 + (note.id % 6);
+  return Array.from({ length: count }, (_, i) => {
+    const width = 1080;
+    const height = i === 0 ? note.cover!.height : Math.round(width * RATIOS[(note.id + i) % 6]);
+    return { url: placeholderImageUrl(width, height, note.id + i), width, height };
+  });
+};
+
+const detailImages = new Map<number, NoteImage[]>();
+
+// --- Feed -----------------------------------------------------------------------------
 
 const encodeCursor = (offset: number) => btoa(`o:${offset}`);
 
@@ -146,16 +198,91 @@ export const getMockNotesPage = async ({
 }: MockPageParams = {}): Promise<Paginated<Note>> => {
   if (delayMs > 0) await new Promise((resolve) => setTimeout(resolve, delayMs));
 
-  const pool = MOCK_NOTES.filter(
-    (n) => matchesTab(n, tab) && (topic === "all" || n.topic === topic)
+  const pool = allNotes().filter(
+    (n) => n.note.published && matchesTab(n, tab) && (topic === "all" || n.topic === topic)
   );
   const offset = decodeCursor(cursor);
   const size = Math.min(100, Math.max(1, perPage));
-  const data = pool.slice(offset, offset + size).map((n) => n.note);
+  const data = pool.slice(offset, offset + size).map((n) => withState(n.note));
   const nextOffset = offset + data.length;
 
   return {
     data,
     meta: { next_cursor: nextOffset < pool.length ? encodeCursor(nextOffset) : null },
   };
+};
+
+// --- Detail, likes, create, delete ----------------------------------------------------
+
+const findNote = (id: number): MockNote | undefined => allNotes().find((n) => n.note.id === id);
+
+export const getMockNote = async (id: number, viewerId: number | null): Promise<NoteDetail> => {
+  await mockDelay(250);
+  const found = findNote(id);
+  if (!found || (!found.note.published && found.note.author.id !== viewerId)) {
+    throw mockApiError(404, { error: "Resource not found" });
+  }
+  let images = detailImages.get(id);
+  if (!images) {
+    images = imagesFor(found.note);
+    detailImages.set(id, images);
+  }
+  return { ...withState(found.note), images };
+};
+
+export const setMockLike = async (id: number, liked: boolean): Promise<LikeResult> => {
+  await mockDelay(200);
+  const found = findNote(id);
+  if (!found) throw mockApiError(404, { error: "Resource not found" });
+  const current = withState(found.note);
+  const result: LikeResult =
+    current.liked === liked
+      ? { liked, likes_count: current.likes_count }
+      : { liked, likes_count: Math.max(0, current.likes_count + (liked ? 1 : -1)) };
+  likeOverrides.set(id, result);
+  return result;
+};
+
+export const createMockNote = async (input: NoteInput, author: Author): Promise<NoteDetail> => {
+  await mockDelay(400);
+  const images = input.image_ids
+    .map((signedId) => uploads.get(signedId))
+    .filter((image): image is NoteImage => Boolean(image));
+  const now = new Date().toISOString();
+  const id = (nextId += 1);
+  const content = input.content;
+  const slug = (input.topic ?? null) as TopicSlug | null;
+  const note: Note = {
+    id,
+    title: input.title,
+    content,
+    summary: content.length > 100 ? `${content.slice(0, 99)}…` : content,
+    published: input.published,
+    topic: slug ? topicItem(slug) : null,
+    cover: images[0]
+      ? { url: images[0].url, width: images[0].width, height: images[0].height }
+      : null,
+    author,
+    likes_count: 0,
+    comments_count: 0,
+    liked: false,
+    saved: false,
+    created_at: now,
+    updated_at: now,
+  };
+  created.unshift({ note, topic: slug ?? "travel" });
+  detailImages.set(id, images);
+  return { ...note, images };
+};
+
+export const deleteMockNote = async (id: number): Promise<void> => {
+  await mockDelay(250);
+  if (!findNote(id)) throw mockApiError(404, { error: "Resource not found" });
+  deleted.add(id);
+};
+
+/** Keep a note's comment count in step with mock comments. */
+export const bumpMockCommentCount = (id: number, delta: number): void => {
+  const found = findNote(id);
+  if (found) found.note.comments_count = Math.max(0, found.note.comments_count + delta);
 };

@@ -3,17 +3,20 @@
 // import next
 import Image from "next/image";
 import Link from "next/link";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 
 // import component
-import { BookmarkIcon, HeartIcon, ImageIcon } from "@/components/icons";
+import { BookmarkIcon, ImageIcon } from "@/components/icons";
+import { LikeButton } from "@/components/note/LikeButton";
 import { Avatar } from "@/components/ui/Avatar";
 import { Button } from "@/components/ui/Button";
 
+// import hooks
+import { useNoteLike } from "@/hooks/useNoteLike";
+
 // import lib
 import { cn } from "@/lib/cn";
-import { formatCount } from "@/lib/format";
 import { coverAspect } from "@/lib/masonry";
 
 // import theme
@@ -36,8 +39,8 @@ export const noteHref = (note: Pick<Note, "id">) => `/notes/${note.id}`;
 
 export const NoteCard = ({ note, posInSet, setSize, onToggleSave, className }: NoteCardProps) => {
   const t = useTranslations("note");
-  const locale = useLocale();
   const [saved, setSaved] = useState(note.saved);
+  const like = useNoteLike(note);
 
   const titleId = `note-${note.id}-title`;
   const aspect = coverAspect(note.cover);
@@ -128,13 +131,12 @@ export const NoteCard = ({ note, posInSet, setSize, onToggleSave, className }: N
             decorative
           />
           <span className="min-w-0 flex-1 truncate">{note.author.name}</span>
-          <HeartIcon
-            size={14}
-            filled={note.liked}
-            className={note.liked ? "text-brand-strong" : undefined}
+          <LikeButton
+            liked={like.liked}
+            count={like.likes_count}
+            onToggle={() => void like.toggle()}
+            title={note.title}
           />
-          <span aria-hidden>{formatCount(note.likes_count, locale)}</span>
-          <span className="sr-only">{t("likes", { count: note.likes_count })}</span>
         </div>
       </div>
     </article>

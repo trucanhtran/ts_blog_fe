@@ -8,6 +8,8 @@ import { useTranslations } from "next-intl";
 // import component
 import { PlusIcon } from "@/components/icons";
 import { NAV_ITEMS, isActivePath } from "@/components/layout/nav";
+import { useAuth } from "@/components/providers/AuthProvider";
+import { Avatar } from "@/components/ui/Avatar";
 
 // import lib
 import { cn } from "@/lib/cn";
@@ -20,6 +22,7 @@ export interface BottomTabBarProps {
 export const BottomTabBar = ({ notificationCount = 0 }: BottomTabBarProps) => {
   const t = useTranslations("nav");
   const pathname = usePathname();
+  const { user } = useAuth();
 
   return (
     <nav
@@ -51,7 +54,18 @@ export const BottomTabBar = ({ notificationCount = 0 }: BottomTabBarProps) => {
                   </span>
                 ) : (
                   <>
-                    <Icon />
+                    {key === "me" && user ? (
+                      <Avatar
+                        name={user.name}
+                        src={user.avatar_url}
+                        size={24}
+                        tone="brand"
+                        decorative
+                        className={active ? "ring-2 ring-ink" : undefined}
+                      />
+                    ) : (
+                      <Icon />
+                    )}
                     <span>{t(key)}</span>
                   </>
                 )}

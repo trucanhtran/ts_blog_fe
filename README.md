@@ -12,18 +12,18 @@ npm install
 npm run dev                  # http://localhost:3001
 ```
 
-| Port | Service                                   |
-| ---- | ----------------------------------------- |
+| Port | Service                                    |
+| ---- | ------------------------------------------ |
 | 3001 | This app (`npm run dev` / `npm run start`) |
-| 3000 | `ts_blog_api` (Rails) — `/api/v1/...`     |
+| 3000 | `ts_blog_api` (Rails) — `/api/v1/...`      |
 
 ### Environment variables
 
-| Variable                | Default                        | Purpose                                                      |
-| ----------------------- | ------------------------------ | ------------------------------------------------------------ |
-| `NEXT_PUBLIC_API_URL`   | `http://localhost:3000/api/v1` | Base URL for axios (`src/lib/axios.ts`)                      |
-| `NEXT_PUBLIC_USE_MOCKS` | `true`                         | `false` = call the real API; otherwise the feed uses `src/mocks/` |
-| `NEXT_PUBLIC_APP_URL`   | `https://ts-blog.com`          | `metadataBase` for Open Graph / Twitter tags                 |
+| Variable                | Default                        | Purpose                                                               |
+| ----------------------- | ------------------------------ | --------------------------------------------------------------------- |
+| `NEXT_PUBLIC_API_URL`   | `http://localhost:3000/api/v1` | Base URL for axios (`src/lib/axios.ts`)                               |
+| `NEXT_PUBLIC_USE_MOCKS` | `true`                         | `false` = call the real API; otherwise every screen uses `src/mocks/` |
+| `NEXT_PUBLIC_APP_URL`   | `https://ts-blog.com`          | `metadataBase` for Open Graph / Twitter tags                          |
 
 ---
 
@@ -31,15 +31,15 @@ npm run dev                  # http://localhost:3001
 
 Tokens live in `src/theme/tokens.ts` and are exposed as Tailwind colours in `tailwind.config.ts`.
 
-| Token             | Hex       | Tailwind              | Use                                         |
-| ----------------- | --------- | --------------------- | ------------------------------------------- |
-| brand             | `#FF6688` | `bg-brand`            | Primary buttons, selected chips, accents    |
-| on-brand          | `#331122` | `text-on-brand`       | **Text on pink** (6.0:1). Never white on pink |
-| brand-strong      | `#CC1155` | `text-brand-strong`   | Pink links/text on white (5.6:1), focus ring |
-| brand-deep        | `#AA1144` | `text-brand-deep`     | Text on the pink tint (6.6:1)               |
-| tint              | `#FFEFF3` | `bg-tint`             | Soft pink surfaces                          |
-| ink / muted       | `#1F1F1F` / `#5F5F5F` | `text-ink` / `text-muted` | Body text / secondary text        |
-| line / surface    | `#E7E5E4` / `#F4F4F3` | `border-line` / `bg-surface` | Dividers / inputs, chips        |
+| Token          | Hex                   | Tailwind                     | Use                                           |
+| -------------- | --------------------- | ---------------------------- | --------------------------------------------- |
+| brand          | `#FF6688`             | `bg-brand`                   | Primary buttons, selected chips, accents      |
+| on-brand       | `#331122`             | `text-on-brand`              | **Text on pink** (6.0:1). Never white on pink |
+| brand-strong   | `#CC1155`             | `text-brand-strong`          | Pink links/text on white (5.6:1), focus ring  |
+| brand-deep     | `#AA1144`             | `text-brand-deep`            | Text on the pink tint (6.6:1)                 |
+| tint           | `#FFEFF3`             | `bg-tint`                    | Soft pink surfaces                            |
+| ink / muted    | `#1F1F1F` / `#5F5F5F` | `text-ink` / `text-muted`    | Body text / secondary text                    |
+| line / surface | `#E7E5E4` / `#F4F4F3` | `border-line` / `bg-surface` | Dividers / inputs, chips                      |
 
 - Font: **Be Vietnam Pro** (400/500/600/700, latin + vietnamese) via `next/font`.
 - Logo: `src/components/brand/Logo.tsx` — note card with a folded corner + sparkles (`LogoMark` tones `pink` / `dark` / `plain`; ≤32px uses the single-sparkle version). Favicon: `src/app/icon.svg`.
@@ -47,36 +47,54 @@ Tokens live in `src/theme/tokens.ts` and are exposed as Tailwind colours in `tai
 
 ### Building blocks
 
-| Path                                  | What                                                                   |
-| ------------------------------------- | ---------------------------------------------------------------------- |
-| `src/components/layout/AppShell.tsx`  | Desktop left rail + sticky top bar; mobile header + bottom tab bar     |
-| `src/components/ui/`                  | `Button`/`ButtonLink`, `Chip`, `Avatar`, `NoteCard`, `MasonryGrid`     |
-| `src/lib/masonry.ts`                  | Pure shortest-column placement (uses cover width/height)               |
-| `src/hooks/useFeed.ts`                | Cursor-paginated feed (`next_cursor`), reset on tab/topic change       |
-| `src/lib/notes.ts`, `src/lib/auth.ts` | API calls (`/posts`, `/auth/*`, `/me`) + normalisation                 |
-| `src/types/`                          | `Note`, `Author`, `Paginated<T>` — the API contract                    |
-| `src/mocks/notes.ts`                  | Mock feed with the same `{ data, meta: { next_cursor } }` envelope    |
+| Path                                  | What                                                               |
+| ------------------------------------- | ------------------------------------------------------------------ |
+| `src/components/layout/AppShell.tsx`  | Desktop left rail + sticky top bar; mobile header + bottom tab bar |
+| `src/components/ui/`                  | `Button`/`ButtonLink`, `Chip`, `Avatar`, `NoteCard`, `MasonryGrid` |
+| `src/lib/masonry.ts`                  | Pure shortest-column placement (uses cover width/height)           |
+| `src/hooks/useFeed.ts`                | Cursor-paginated feed (`next_cursor`), reset on tab/topic change   |
+| `src/lib/notes.ts`, `src/lib/auth.ts` | API calls (`/posts`, `/auth/*`, `/me`) + normalisation             |
+| `src/types/`                          | `Note`, `Author`, `Paginated<T>` — the API contract                |
+| `src/mocks/notes.ts`                  | Mock feed with the same `{ data, meta: { next_cursor } }` envelope |
 
 Routes: `/` (home feed), and placeholders for `/explore`, `/create`, `/notifications`, `/me`, `/notes/[id]` (built in later sprints). `/home` redirects to `/`.
+
+## Sprint 1: auth, notes, likes, comments
+
+| Route / path                                      | What                                                                                        |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `/login`, `/signup` (`src/app/(auth)/`)           | Card over a dimmed masonry; `?next=` is honoured (same-site paths only, `lib/paths.ts`)     |
+| `/create`                                         | Signed-in only (`RequireAuth`); images upload at once (`POST /uploads`), then `POST /posts` |
+| `/notes/[id]`                                     | Full page on a direct visit                                                                 |
+| `src/app/(main)/@modal/(.)notes/[id]`             | The same note as a modal over the feed (intercepting + parallel routes)                     |
+| `/me`                                             | Who is signed in + sign out (full profile in Sprint 2)                                      |
+| `src/components/providers/AuthProvider.tsx`       | `useAuth()`: token in `localStorage.token`, `GET /me` on load, a 401 clears the session     |
+| `src/components/note/LikeButton.tsx` + `LikeIcon` | The like control (sparkle from the logo). Swap the icon here only                           |
+| `src/hooks/useNoteLike.ts`                        | Optimistic like/unlike with rollback; signed-out users go to `/login?next=…`                |
+| `src/lib/noteEvents.ts`                           | Likes and deletes in the detail view update the feed's cards                                |
+
+Real-API mode (`NEXT_PUBLIC_USE_MOCKS=false`) only calls `GET /posts` for "Dành cho bạn"; the "Đang theo dõi" and "Gần bạn" tabs show "Sắp có" until the API serves them.
+
+Mock mode signs in with any email and a password of 8+ characters (signing up as username `taken` shows the 422 path). Mock likes, comments and new notes live in memory until the tab reloads.
 
 ---
 
 ## Tech Stack & Versions
 
-| Category        | Technology        | Version | Description                                                          |
-| --------------- | ----------------- | ------- | -------------------------------------------------------------------- |
-| **Runtime**     | Node.js           | ≥ 22    | Required for local dev; Docker uses Node 22 Alpine                   |
-| **Framework**   | Next.js           | 15.x    | App Router, Turbopack for dev                                        |
-| **UI**          | React             | 19.x    | React DOM 19                                                         |
-| **Language**    | TypeScript        | 5.x     | Strict mode, path alias `@/*`                                        |
-| **Styling**     | Tailwind CSS      | 3.x     | PostCSS + Autoprefixer                                               |
-| **Linting**     | ESLint            | 9.x     | Flat config; Next.js + TypeScript + Prettier                         |
-| **Formatting**  | Prettier          | 3.x     | Integrated with ESLint                                               |
-| **Testing**     | Vitest            | 2.x     | Unit tests; jsdom, React Testing Library                             |
-| **Git hooks**   | Husky             | 9.x     | Pre-commit: lint + test                                              |
-| **Container**   | Docker            | -       | Multi-stage Dockerfile; Node 22 Alpine                               |
-| **HTTP client** | Axios             | 1.x     | Configured in `src/lib/axios.ts`; base URL via `NEXT_PUBLIC_API_URL` |
-| **i18n**        | next-intl         | 3.x     | Messages in `src/i18n/messages/`; `useTranslations` / `getTranslations` |
+| Category        | Technology   | Version | Description                                                             |
+| --------------- | ------------ | ------- | ----------------------------------------------------------------------- |
+| **Runtime**     | Node.js      | ≥ 22    | Required for local dev; Docker uses Node 22 Alpine                      |
+| **Framework**   | Next.js      | 15.x    | App Router, Turbopack for dev                                           |
+| **UI**          | React        | 19.x    | React DOM 19                                                            |
+| **Language**    | TypeScript   | 5.x     | Strict mode, path alias `@/*`                                           |
+| **Styling**     | Tailwind CSS | 3.x     | PostCSS + Autoprefixer                                                  |
+| **Linting**     | ESLint       | 9.x     | Flat config; Next.js + TypeScript + Prettier                            |
+| **Formatting**  | Prettier     | 3.x     | Integrated with ESLint                                                  |
+| **Testing**     | Vitest       | 2.x     | Unit tests; jsdom, React Testing Library                                |
+| **Git hooks**   | Husky        | 9.x     | Pre-commit: lint + test                                                 |
+| **Container**   | Docker       | -       | Multi-stage Dockerfile; Node 22 Alpine                                  |
+| **HTTP client** | Axios        | 1.x     | Configured in `src/lib/axios.ts`; base URL via `NEXT_PUBLIC_API_URL`    |
+| **i18n**        | next-intl    | 3.x     | Messages in `src/i18n/messages/`; `useTranslations` / `getTranslations` |
 
 ---
 
@@ -209,12 +227,12 @@ docker compose up -d
 docker compose down
 ```
 
-| Lệnh                       | Mô tả              |
-| -------------------------- | ------------------ |
-| `docker compose up`        | Chạy dev (foreground) |
-| `docker compose up -d`     | Chạy dev nền       |
-| `docker compose down`      | Dừng và xóa container |
-| `docker compose logs -f dev` | Xem log dev    |
+| Lệnh                         | Mô tả                 |
+| ---------------------------- | --------------------- |
+| `docker compose up`          | Chạy dev (foreground) |
+| `docker compose up -d`       | Chạy dev nền          |
+| `docker compose down`        | Dừng và xóa container |
+| `docker compose logs -f dev` | Xem log dev           |
 
 **Production:** Khi cần build image để deploy thì dùng Dockerfile: `docker build -t ts-blog-fe . && docker run -p 3001:3001 ts-blog-fe`.
 
@@ -230,25 +248,25 @@ Hooks are installed when you run `npm install` (via the `prepare` script).
 
 ## Project structure (overview)
 
-| Path                             | Purpose                                                |
-| -------------------------------- | ------------------------------------------------------ |
+| Path                             | Purpose                                                 |
+| -------------------------------- | ------------------------------------------------------- |
 | `src/app/`                       | App Router: root layout, `(main)` group inside AppShell |
-| `src/components/`                | Brand, layout (AppShell), UI kit, feed, icons          |
-| `src/hooks/`                     | Client hooks (`useFeed`)                               |
-| `src/lib/axios.ts`               | Axios instance: baseURL, bearer token interceptor      |
-| `src/lib/api.ts`                 | `apiGet/Post/Put/Patch/Delete`, `getApiErrorMessage`   |
-| `src/mocks/`                     | Mock data matching the API envelopes                   |
-| `src/theme/tokens.ts`            | Design tokens (colours)                                |
-| `src/types/`                     | API contract types                                     |
-| `src/i18n/`                      | i18n config, request, messages (en, vi)                |
-| `src/test/`                      | Test setup (e.g. Vitest + Testing Library)             |
-| `public/`                        | Static assets                                          |
-| `Dockerfile`                     | Multi-stage build; Node 22 Alpine; standalone output   |
-| `docker-compose.yml`             | Defines `dev` service on port 3001                     |
-| `eslint.config.mjs`              | ESLint flat config                                     |
-| `.prettierrc`, `.prettierignore` | Prettier config and ignore list                        |
-| `.husky/pre-commit`              | Pre-commit hook: lint                                  |
-| `.vscode/`                       | Suggested editor settings (format on save, ESLint)     |
+| `src/components/`                | Brand, layout (AppShell), UI kit, feed, icons           |
+| `src/hooks/`                     | Client hooks (`useFeed`)                                |
+| `src/lib/axios.ts`               | Axios instance: baseURL, bearer token interceptor       |
+| `src/lib/api.ts`                 | `apiGet/Post/Put/Patch/Delete`, `getApiErrorMessage`    |
+| `src/mocks/`                     | Mock data matching the API envelopes                    |
+| `src/theme/tokens.ts`            | Design tokens (colours)                                 |
+| `src/types/`                     | API contract types                                      |
+| `src/i18n/`                      | i18n config, request, messages (en, vi)                 |
+| `src/test/`                      | Test setup (e.g. Vitest + Testing Library)              |
+| `public/`                        | Static assets                                           |
+| `Dockerfile`                     | Multi-stage build; Node 22 Alpine; standalone output    |
+| `docker-compose.yml`             | Defines `dev` service on port 3001                      |
+| `eslint.config.mjs`              | ESLint flat config                                      |
+| `.prettierrc`, `.prettierignore` | Prettier config and ignore list                         |
+| `.husky/pre-commit`              | Pre-commit hook: lint                                   |
+| `.vscode/`                       | Suggested editor settings (format on save, ESLint)      |
 
 ---
 

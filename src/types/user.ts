@@ -1,9 +1,11 @@
-/** Public author info embedded in notes and comments. */
+/** Public profile embedded in notes and comments (API `UserSerializer`). */
 export interface Author {
   id: number;
   username: string;
   name: string;
   avatar_url: string | null;
+  bio?: string | null;
+  created_at?: string;
 }
 
 /** The signed-in user (GET /me, sign-in / sign-up responses). */

@@ -8,6 +8,8 @@ import { useTranslations } from "next-intl";
 // import component
 import { LogoMark } from "@/components/brand/Logo";
 import { NAV_ITEMS, isActivePath } from "@/components/layout/nav";
+import { useAuth } from "@/components/providers/AuthProvider";
+import { Avatar } from "@/components/ui/Avatar";
 
 // import lib
 import { cn } from "@/lib/cn";
@@ -20,6 +22,7 @@ export interface SideRailProps {
 export const SideRail = ({ notificationCount = 0 }: SideRailProps) => {
   const t = useTranslations("nav");
   const pathname = usePathname();
+  const { user } = useAuth();
 
   return (
     <nav
@@ -54,7 +57,17 @@ export const SideRail = ({ notificationCount = 0 }: SideRailProps) => {
                     : "text-ink hover:bg-surface hover:text-ink"
                 )}
               >
-                <Icon />
+                {key === "me" && user ? (
+                  <Avatar
+                    name={user.name}
+                    src={user.avatar_url}
+                    size={28}
+                    tone="brand"
+                    decorative
+                  />
+                ) : (
+                  <Icon />
+                )}
                 {key === "notifications" && notificationCount > 0 && (
                   <span
                     aria-hidden

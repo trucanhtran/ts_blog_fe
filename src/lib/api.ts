@@ -60,3 +60,18 @@ export const getApiErrorMessage = (error: unknown, fallback = "Something went wr
   if (error instanceof Error && error.message) return error.message;
   return fallback;
 };
+
+/** HTTP status of a failed request, or `null` for network errors and non-axios errors. */
+export const getApiStatus = (error: unknown): number | null =>
+  isAxiosError(error) ? (error.response?.status ?? null) : null;
+
+/** Every message in an API error body (`{ error }` or `{ errors: [] }`), or `[]`. */
+export const getApiErrorList = (error: unknown): string[] => {
+  if (!isAxiosError(error)) return [];
+  const body = error.response?.data as Partial<{ error: unknown; errors: unknown }> | undefined;
+  if (body && typeof body.error === "string" && body.error) return [body.error];
+  if (body && Array.isArray(body.errors)) {
+    return body.errors.filter((e): e is string => typeof e === "string" && e.length > 0);
+  }
+  return [];
+};

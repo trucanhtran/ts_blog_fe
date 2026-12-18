@@ -2,11 +2,19 @@
 import type { Metadata } from "next";
 
 // import component
-import { ComingSoon } from "@/components/layout/ComingSoon";
+import { BackButton } from "@/components/note/BackButton";
+import { NoteDetailView } from "@/components/note/NoteDetailView";
 
 export const metadata: Metadata = { title: "Note" };
 
-// Note detail (modal via intercepting routes) ships in Sprint 1.
-const NotePage = () => <ComingSoon page="note" />;
+const NotePage = async ({ params }: { params: Promise<{ id: string }> }) => {
+  const { id } = await params;
+  return (
+    <div className="mx-auto max-w-[1080px] pb-12 md:px-6">
+      <BackButton />
+      <NoteDetailView id={Number(id)} variant="page" />
+    </div>
+  );
+};
 
 export default NotePage;

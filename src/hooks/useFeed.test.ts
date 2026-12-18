@@ -2,6 +2,7 @@ import { act, renderHook, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import { useFeed } from "@/hooks/useFeed";
+import { emitNoteEvent } from "@/lib/noteEvents";
 import type { FetchNotesParams } from "@/lib/notes";
 import { makeNote } from "@/test/fixtures";
 import type { Topic } from "@/types/note";
@@ -64,5 +65,29 @@ describe("useFeed", () => {
     await act(() => result.current.loadMore());
     expect(result.current.status).toBe("idle");
     expect(result.current.notes).toHaveLength(1);
+  });
+});
+
+describe("useFeed (Sprint 1)", () => {
+  it("fetches nothing while disabled", async () => {
+    const fetcher = vi.fn(async () => pageOf([1], null));
+    const { result } = renderHook(() => useFeed({ fetcher, enabled: false }));
+    await act(() => result.current.loadMore());
+    expect(fetcher).not.toHaveBeenCalled();
+    expect(result.current.notes).toEqual([]);
+    expect(result.current.hasMore).toBe(false);
+    expect(result.current.status).toBe("idle");
+  });
+
+  it("applies likes and deletes made elsewhere", async () => {
+    const fetcher = vi.fn(async () => pageOf([1, 2], null));
+    const { result } = renderHook(() => useFeed({ fetcher }));
+    await waitFor(() => expect(result.current.notes).toHaveLength(2));
+
+    act(() => emitNoteEvent({ type: "liked", id: 2, liked: true, likes_count: 7 }));
+    expect(result.current.notes[1]).toMatchObject({ id: 2, liked: true, likes_count: 7 });
+
+    act(() => emitNoteEvent({ type: "deleted", id: 1 }));
+    expect(result.current.notes.map((n) => n.id)).toEqual([2]);
   });
 });

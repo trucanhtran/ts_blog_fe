@@ -34,6 +34,16 @@ const config: Config = {
         rail: "72px",
         tabbar: "64px",
       },
+      keyframes: {
+        "like-pop": {
+          "0%": { transform: "scale(1)" },
+          "40%": { transform: "scale(1.35) rotate(12deg)" },
+          "100%": { transform: "scale(1) rotate(0)" },
+        },
+      },
+      animation: {
+        "like-pop": "like-pop 320ms ease-out",
+      },
     },
   },
   plugins: [],

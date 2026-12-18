@@ -2,10 +2,15 @@
 import type { Metadata } from "next";
 
 // import component
-import { ComingSoon } from "@/components/layout/ComingSoon";
+import { RequireAuth } from "@/components/account/RequireAuth";
+import { CreateNoteForm } from "@/components/create/CreateNoteForm";
 
 export const metadata: Metadata = { title: "Tạo note" };
 
-const CreatePage = () => <ComingSoon page="create" />;
+const CreatePage = () => (
+  <RequireAuth>
+    <CreateNoteForm />
+  </RequireAuth>
+);
 
 export default CreatePage;

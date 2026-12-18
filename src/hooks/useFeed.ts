@@ -4,6 +4,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { getApiErrorMessage } from "@/lib/api";
+import { subscribeNoteEvents } from "@/lib/noteEvents";
 import { fetchNotes, type FetchNotesParams } from "@/lib/notes";
 
 // import types
@@ -16,6 +17,8 @@ export interface UseFeedOptions {
   tab?: FeedTab;
   topic?: Topic;
   perPage?: number;
+  /** When false nothing is fetched and the list stays empty (e.g. a tab the API lacks). */
+  enabled?: boolean;
   /** Injected for tests; defaults to the real/mock notes service. */
   fetcher?: (params: FetchNotesParams) => Promise<Paginated<Note>>;
 }
@@ -37,6 +40,7 @@ export const useFeed = ({
   tab = "for_you",
   topic = "all",
   perPage = 20,
+  enabled = true,
   fetcher = fetchNotes,
 }: UseFeedOptions = {}): UseFeedResult => {
   const [notes, setNotes] = useState<Note[]>([]);
@@ -79,16 +83,34 @@ export const useFeed = ({
   useEffect(() => {
     generation.current += 1;
     cursor.current = null;
-    more.current = true;
     busy.current = false;
+    more.current = enabled;
     setNotes([]);
-    setHasMore(true);
+    setHasMore(enabled);
+    setStatus("idle");
     setError(null);
-    void loadMore();
+    if (enabled) void loadMore();
     return () => {
       generation.current += 1;
     };
-  }, [loadMore]);
+  }, [loadMore, enabled]);
+
+  // Keep cards in step with likes and deletes made elsewhere (note detail, modal).
+  useEffect(
+    () =>
+      subscribeNoteEvents((event) => {
+        if (event.type === "deleted") {
+          setNotes((prev) => prev.filter((n) => n.id !== event.id));
+          return;
+        }
+        setNotes((prev) =>
+          prev.map((n) =>
+            n.id === event.id ? { ...n, liked: event.liked, likes_count: event.likes_count } : n
+          )
+        );
+      }),
+    []
+  );
 
   return { notes, status, error, hasMore, loadMore };
 };

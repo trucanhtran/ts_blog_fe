@@ -6,6 +6,7 @@ export const makeNote = (overrides: Partial<Note> = {}): Note => ({
   content: "Lịch trình chi tiết",
   summary: "Lịch trình chi tiết",
   published: true,
+  topic: null,
   cover: { url: null, width: 1080, height: 1440 },
   author: { id: 1, username: "minhthu", name: "Minh Thư", avatar_url: null },
   likes_count: 2400,

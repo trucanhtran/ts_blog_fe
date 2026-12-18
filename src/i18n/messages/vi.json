@@ -4,7 +4,8 @@
     "loading": "Đang tải…",
     "refresh": "Tải lại",
     "retry": "Thử lại",
-    "error": "Đã xảy ra lỗi."
+    "error": "Đã xảy ra lỗi.",
+    "cancel": "Huỷ"
   },
   "nav": {
     "primary": "Điều hướng chính",
@@ -35,7 +36,12 @@
     "topicsLabel": "Chủ đề",
     "feedLabel": "Các note",
     "empty": "Chưa có note nào ở đây.",
-    "end": "Bạn đã xem hết rồi"
+    "end": "Bạn đã xem hết rồi",
+    "soon": {
+      "title": "Sắp có",
+      "following": "Bảng tin từ những người bạn theo dõi sẽ có trong bản cập nhật tới.",
+      "nearby": "Note gần bạn sẽ có khi Today Story hỗ trợ vị trí."
+    }
   },
   "topics": {
     "all": "Tất cả",
@@ -55,7 +61,10 @@
     "saved": "Đã lưu",
     "saveNamed": "Lưu “{title}”",
     "unsaveNamed": "Bỏ lưu “{title}”",
-    "likes": "{count, plural, other {# lượt thích}}"
+    "likes": "{count, plural, other {# lượt thích}}",
+    "like": "Thích",
+    "likeNamed": "Thích “{title}”",
+    "likeError": "Chưa thích được, thử lại sau nhé."
   },
   "pages": {
     "explore": {
@@ -77,5 +86,177 @@
   "comingSoon": {
     "body": "Tính năng này đang được xây dựng và sẽ có trong bản cập nhật tới.",
     "backHome": "Về trang chủ"
+  },
+  "auth": {
+    "close": "Đóng",
+    "terms": "Khi tiếp tục, bạn đồng ý với Điều khoản dịch vụ và Chính sách quyền riêng tư của Today Story.",
+    "email": "Email",
+    "emailPlaceholder": "ban@email.com",
+    "password": "Mật khẩu",
+    "passwordPlaceholder": "Ít nhất 8 ký tự",
+    "show": "Hiện",
+    "hide": "Ẩn",
+    "showPassword": "Hiện mật khẩu",
+    "hidePassword": "Ẩn mật khẩu",
+    "name": "Tên hiển thị",
+    "namePlaceholder": "Ví dụ: Minh Thư",
+    "username": "Tên người dùng",
+    "usernamePlaceholder": "vd: minhthu",
+    "usernameHint": "3–30 ký tự: chữ thường không dấu, số, dấu _ hoặc .",
+    "login": {
+      "title": "Chào mừng đến Today Story",
+      "subtitle": "Lưu lại và chia sẻ những trải nghiệm mỗi ngày",
+      "submit": "Đăng nhập",
+      "submitting": "Đang đăng nhập…",
+      "noAccount": "Chưa có tài khoản?",
+      "toSignup": "Đăng ký"
+    },
+    "signup": {
+      "title": "Tạo tài khoản Today Story",
+      "subtitle": "Bắt đầu chia sẻ trải nghiệm của bạn",
+      "submit": "Đăng ký",
+      "submitting": "Đang tạo tài khoản…",
+      "hasAccount": "Đã có tài khoản?",
+      "toLogin": "Đăng nhập"
+    },
+    "errors": {
+      "network": "Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.",
+      "invalidCredentials": "Email hoặc mật khẩu không đúng.",
+      "rateLimited": "Bạn thử quá nhiều lần. Đợi một chút rồi thử lại.",
+      "generic": "Có lỗi xảy ra. Thử lại sau nhé.",
+      "required": {
+        "name": "Nhập tên hiển thị.",
+        "username": "Nhập tên người dùng.",
+        "email": "Nhập email.",
+        "password": "Nhập mật khẩu."
+      },
+      "invalid": {
+        "name": "Tên hiển thị không hợp lệ.",
+        "username": "Tên người dùng gồm 3–30 ký tự: chữ thường không dấu, số, _ hoặc .",
+        "email": "Email chưa đúng định dạng, ví dụ ban@email.com.",
+        "password": "Mật khẩu không hợp lệ."
+      },
+      "taken": {
+        "name": "Tên này đã được dùng.",
+        "username": "Tên người dùng này đã có người dùng.",
+        "email": "Email này đã được đăng ký.",
+        "password": "Mật khẩu không hợp lệ."
+      },
+      "length": {
+        "name": "Tên hiển thị quá dài.",
+        "username": "Tên người dùng cần 3–30 ký tự.",
+        "email": "Email quá dài.",
+        "password": "Mật khẩu cần từ 8 đến 72 ký tự."
+      }
+    }
+  },
+  "account": {
+    "signIn": "Đăng nhập",
+    "signUp": "Đăng ký",
+    "signOut": "Đăng xuất",
+    "signedOut": "Bạn đã đăng xuất.",
+    "menuFor": "Tài khoản: {name}",
+    "guestTitle": "Đăng nhập để xem hồ sơ",
+    "guestBody": "Lưu note, thích và bình luận cần một tài khoản Today Story.",
+    "profileSoon": "Trang hồ sơ đầy đủ với các note của bạn sẽ có trong bản cập nhật tới."
+  },
+  "detail": {
+    "close": "Đóng",
+    "back": "Quay lại",
+    "share": "Chia sẻ",
+    "linkCopied": "Đã sao chép liên kết.",
+    "delete": "Xoá note",
+    "deleted": "Đã xoá note.",
+    "deleteError": "Chưa xoá được note, thử lại sau nhé.",
+    "draft": "Bản nháp",
+    "commentAction": "Bình luận",
+    "notFound": {
+      "title": "Không tìm thấy note",
+      "body": "Note này đã bị xoá hoặc bạn không có quyền xem.",
+      "home": "Về trang chủ"
+    },
+    "confirmDelete": {
+      "title": "Xoá note này?",
+      "body": "Note, ảnh và bình luận sẽ bị xoá vĩnh viễn.",
+      "confirm": "Xoá"
+    },
+    "carousel": {
+      "role": "băng chuyền",
+      "slide": "ảnh",
+      "label": "Ảnh của note",
+      "position": "Ảnh {current} trên {total}",
+      "alt": "{title} — ảnh {current}/{total}",
+      "previous": "Ảnh trước",
+      "next": "Ảnh sau"
+    },
+    "comments": {
+      "heading": "{count, plural, other {# bình luận}}",
+      "empty": "Chưa có bình luận. Hãy là người đầu tiên!",
+      "more": "Xem thêm bình luận",
+      "authorBadge": "Tác giả",
+      "deletedUser": "Tài khoản đã xoá",
+      "delete": "Xoá",
+      "deleteNamed": "Xoá bình luận của {name}",
+      "deleted": "Đã xoá bình luận.",
+      "deleteError": "Chưa xoá được bình luận.",
+      "confirmTitle": "Xoá bình luận này?",
+      "confirmBody": "Bình luận sẽ bị xoá vĩnh viễn.",
+      "loadError": "Không tải được bình luận.",
+      "signInPrompt": "Đăng nhập để thích và bình luận.",
+      "signIn": "Đăng nhập",
+      "label": "Viết bình luận",
+      "placeholder": "Thêm bình luận…",
+      "send": "Gửi bình luận",
+      "sendError": "Chưa gửi được bình luận."
+    }
+  },
+  "create": {
+    "title": "Tạo note",
+    "saveDraft": "Lưu nháp",
+    "publish": "Đăng",
+    "published": "Đã đăng note.",
+    "draftSaved": "Đã lưu nháp.",
+    "submitError": "Chưa lưu được note, thử lại sau nhé.",
+    "status": {
+      "publishing": "Đang đăng…",
+      "saving": "Đang lưu nháp…",
+      "uploading": "Đang tải {count} ảnh lên…",
+      "failed": "{count} ảnh tải lên lỗi: thử lại hoặc bỏ ảnh đó.",
+      "needTitle": "Thêm tiêu đề để đăng."
+    },
+    "fields": {
+      "title": "Tiêu đề",
+      "titlePlaceholder": "Ví dụ: 3 ngày 2 đêm ở Đà Lạt chỉ với 2 triệu",
+      "titleHint": "Mẹo: nêu rõ địa điểm, chi phí hoặc thời gian",
+      "content": "Nội dung",
+      "contentPlaceholder": "Kể lại trải nghiệm của bạn: đi đâu, làm gì, tốn bao nhiêu, có gì cần lưu ý…",
+      "topic": "Chủ đề",
+      "noTopic": "Chưa chọn chủ đề",
+      "counter": "{count} trên {max} ký tự"
+    },
+    "images": {
+      "dropTitle": "Kéo thả ảnh vào đây",
+      "full": "Đã đủ 9 ảnh",
+      "hint": "Tối đa {max} ảnh JPG, PNG hoặc WebP, mỗi ảnh ≤ 10 MB. Ảnh dọc 3:4 hiển thị đẹp nhất trên lưới.",
+      "choose": "Chọn từ máy",
+      "selected": "Ảnh đã chọn ({count}/{max})",
+      "coverHint": "Ảnh đầu là ảnh bìa",
+      "cover": "Ảnh bìa",
+      "position": "Ảnh {n}",
+      "thumbAlt": "Ảnh {n}: {name}",
+      "uploading": "Đang tải {name}",
+      "uploadError": "Tải lên lỗi",
+      "retry": "Thử lại",
+      "retryNamed": "Tải lại {name}",
+      "remove": "Bỏ {label}",
+      "moveLeft": "Chuyển {label} sang trái",
+      "moveRight": "Chuyển {label} sang phải",
+      "add": "Thêm ảnh",
+      "reject": {
+        "type": "“{name}”: chỉ nhận ảnh JPG, PNG hoặc WebP.",
+        "size": "“{name}”: ảnh lớn hơn 10 MB.",
+        "count": "Chỉ thêm được tối đa {max} ảnh, đã bỏ qua {count} ảnh."
+      }
+    }
   }
 }

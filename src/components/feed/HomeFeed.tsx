@@ -1,10 +1,12 @@
 "use client";
 
 // import next
+import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 // import component
+import { LogoMark } from "@/components/brand/Logo";
 import { FeedSkeleton } from "@/components/feed/FeedSkeleton";
 import { LoadMoreSentinel } from "@/components/feed/LoadMoreSentinel";
 import { Button } from "@/components/ui/Button";
@@ -18,6 +20,9 @@ import { useFeed } from "@/hooks/useFeed";
 // import lib
 import { cn } from "@/lib/cn";
 import { coverAspect, estimateCardTextHeight } from "@/lib/masonry";
+import { isFeedTabAvailable } from "@/lib/notes";
+import { noteHref } from "@/lib/paths";
+import { takePendingNote } from "@/lib/pendingNote";
 
 // import types
 import { TOPICS, type FeedTab, type Note, type Topic } from "@/types/note";
@@ -33,9 +38,17 @@ export const HomeFeed = () => {
   const t = useTranslations("home");
   const tt = useTranslations("topics");
   const tc = useTranslations("common");
+  const router = useRouter();
   const [tab, setTab] = useState<FeedTab>("for_you");
   const [topic, setTopic] = useState<Topic>("all");
-  const { notes, status, error, hasMore, loadMore } = useFeed({ tab, topic });
+  // A note that was just posted opens over the feed.
+  useEffect(() => {
+    const id = takePendingNote();
+    if (id !== null) router.push(noteHref(id));
+  }, [router]);
+
+  const available = isFeedTabAvailable(tab);
+  const { notes, status, error, hasMore, loadMore } = useFeed({ tab, topic, enabled: available });
 
   const renderNote = useCallback(
     (note: Note, index: number) => (
@@ -45,7 +58,7 @@ export const HomeFeed = () => {
   );
 
   const firstLoad = notes.length === 0 && status === "loading";
-  const empty = notes.length === 0 && status === "idle" && !hasMore;
+  const empty = available && notes.length === 0 && status === "idle" && !hasMore;
 
   return (
     <div className="px-2 pb-12 sm:px-4 md:px-6">
@@ -112,6 +125,14 @@ export const HomeFeed = () => {
         )}
 
         {empty && <p className="py-16 text-center text-base text-muted">{t("empty")}</p>}
+
+        {!available && (
+          <div className="mx-auto flex max-w-sm flex-col items-center py-16 text-center">
+            <LogoMark size={56} tone="pink" />
+            <h2 className="mt-4 text-lg font-bold text-ink">{t("soon.title")}</h2>
+            <p className="mt-1 text-[15px] text-muted">{t(`soon.${tab}`)}</p>
+          </div>
+        )}
 
         {status === "error" && (
           <div role="alert" className="flex flex-col items-center gap-3 py-10 text-center">
