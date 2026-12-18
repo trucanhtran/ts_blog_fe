@@ -8,9 +8,12 @@ services:
       - .:/app
       - node_modules_dev:/app/node_modules
     ports:
-      - "3000:3000"
+      - "3001:3001"
     environment:
       - WATCHPACK_POLLING=true
+      # The browser calls the Rails API directly (ts_blog_api on port 3000).
+      - NEXT_PUBLIC_API_URL=http://localhost:3000/api/v1
+      - NEXT_PUBLIC_USE_MOCKS=true
 
 volumes:
   node_modules_dev:

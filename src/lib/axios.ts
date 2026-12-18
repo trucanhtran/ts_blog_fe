@@ -1,7 +1,11 @@
 // import lib
 import axios, { type AxiosInstance, type InternalAxiosRequestConfig } from "axios";
 
-const baseURL = process.env.NEXT_PUBLIC_API_URL ?? "https://jsonplaceholder.typicode.com";
+// import lib
+import { API_URL } from "@/lib/env";
+import { getToken } from "@/lib/token";
+
+const baseURL = API_URL;
 
 export const api: AxiosInstance = axios.create({
   baseURL,
@@ -14,7 +18,7 @@ export const api: AxiosInstance = axios.create({
 // Request interceptor: add auth token, log, etc.
 api.interceptors.request.use(
   (config: InternalAxiosRequestConfig) => {
-    const token = typeof window !== "undefined" ? localStorage.getItem("token") : null;
+    const token = getToken();
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }

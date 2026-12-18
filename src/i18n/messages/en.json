@@ -1,17 +1,81 @@
 {
   "common": {
-    "appName": "TS Blog",
+    "appName": "TS",
     "loading": "Loading…",
     "refresh": "Refresh",
+    "retry": "Try again",
     "error": "Something went wrong."
   },
-  "home": {
-    "title": "TS Blog",
-    "subtitle": "Next.js + TypeScript + React — run with Docker Compose",
-    "linkSample": "→ Sample page (API + MUI)"
+  "nav": {
+    "primary": "Main navigation",
+    "brandHome": "Today Story — Home",
+    "skipToContent": "Skip to content",
+    "home": "Home",
+    "explore": "Explore",
+    "create": "Create note",
+    "notifications": "Notifications",
+    "notificationsUnread": "Notifications, {count} new",
+    "me": "Profile",
+    "myProfile": "Your profile"
   },
-  "sample": {
-    "title": "API Sample (Axios + MUI)",
-    "description": "Fetches posts from JSONPlaceholder via configured axios client."
+  "search": {
+    "label": "Search Today Story",
+    "placeholder": "Search travel, food, skincare, decor…",
+    "submit": "Search"
+  },
+  "home": {
+    "heading": "Today Story feed",
+    "tabsLabel": "Feed",
+    "tabs": {
+      "for_you": "For you",
+      "following": "Following",
+      "followingShort": "Following",
+      "nearby": "Nearby"
+    },
+    "topicsLabel": "Topics",
+    "feedLabel": "Notes",
+    "empty": "No notes here yet.",
+    "end": "You're all caught up"
+  },
+  "topics": {
+    "all": "All",
+    "travel": "Travel",
+    "food": "Food",
+    "beauty": "Beauty",
+    "fashion": "Fashion",
+    "home": "Home & decor",
+    "books": "Books",
+    "study": "Study",
+    "pets": "Pets",
+    "health": "Health",
+    "tech": "Tech"
+  },
+  "note": {
+    "save": "Save",
+    "saved": "Saved",
+    "saveNamed": "Save “{title}”",
+    "unsaveNamed": "Unsave “{title}”",
+    "likes": "{count, plural, one {# like} other {# likes}}"
+  },
+  "pages": {
+    "explore": {
+      "title": "Explore"
+    },
+    "create": {
+      "title": "Create note"
+    },
+    "notifications": {
+      "title": "Notifications"
+    },
+    "me": {
+      "title": "Profile"
+    },
+    "note": {
+      "title": "Note details"
+    }
+  },
+  "comingSoon": {
+    "body": "This feature is being built and will arrive in an upcoming update.",
+    "backHome": "Back to home"
   }
 }

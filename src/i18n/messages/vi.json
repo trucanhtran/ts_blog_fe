@@ -1,17 +1,81 @@
 {
   "common": {
-    "appName": "TS Blog",
+    "appName": "TS",
     "loading": "Đang tải…",
     "refresh": "Tải lại",
+    "retry": "Thử lại",
     "error": "Đã xảy ra lỗi."
   },
-  "home": {
-    "title": "TS Blog",
-    "subtitle": "Next.js + TypeScript + React — chạy bằng Docker Compose",
-    "linkSample": "→ Trang sample (API + MUI)"
+  "nav": {
+    "primary": "Điều hướng chính",
+    "brandHome": "Today Story — Trang chủ",
+    "skipToContent": "Bỏ qua tới nội dung",
+    "home": "Trang chủ",
+    "explore": "Khám phá",
+    "create": "Tạo note",
+    "notifications": "Thông báo",
+    "notificationsUnread": "Thông báo, {count} mới",
+    "me": "Hồ sơ",
+    "myProfile": "Hồ sơ của bạn"
   },
-  "sample": {
-    "title": "API Sample (Axios + MUI)",
-    "description": "Lấy bài viết từ JSONPlaceholder qua axios client đã cấu hình."
+  "search": {
+    "label": "Tìm kiếm trên Today Story",
+    "placeholder": "Tìm du lịch, ẩm thực, skincare, decor…",
+    "submit": "Tìm kiếm"
+  },
+  "home": {
+    "heading": "Bảng tin Today Story",
+    "tabsLabel": "Bảng tin",
+    "tabs": {
+      "for_you": "Dành cho bạn",
+      "following": "Đang theo dõi",
+      "followingShort": "Theo dõi",
+      "nearby": "Gần bạn"
+    },
+    "topicsLabel": "Chủ đề",
+    "feedLabel": "Các note",
+    "empty": "Chưa có note nào ở đây.",
+    "end": "Bạn đã xem hết rồi"
+  },
+  "topics": {
+    "all": "Tất cả",
+    "travel": "Du lịch",
+    "food": "Ẩm thực",
+    "beauty": "Làm đẹp",
+    "fashion": "Thời trang",
+    "home": "Nhà cửa",
+    "books": "Đọc sách",
+    "study": "Học tập",
+    "pets": "Thú cưng",
+    "health": "Sức khoẻ",
+    "tech": "Công nghệ"
+  },
+  "note": {
+    "save": "Lưu",
+    "saved": "Đã lưu",
+    "saveNamed": "Lưu “{title}”",
+    "unsaveNamed": "Bỏ lưu “{title}”",
+    "likes": "{count, plural, other {# lượt thích}}"
+  },
+  "pages": {
+    "explore": {
+      "title": "Khám phá"
+    },
+    "create": {
+      "title": "Tạo note"
+    },
+    "notifications": {
+      "title": "Thông báo"
+    },
+    "me": {
+      "title": "Hồ sơ"
+    },
+    "note": {
+      "title": "Chi tiết note"
+    }
+  },
+  "comingSoon": {
+    "body": "Tính năng này đang được xây dựng và sẽ có trong bản cập nhật tới.",
+    "backHome": "Về trang chủ"
   }
 }
