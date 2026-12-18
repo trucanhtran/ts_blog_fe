@@ -1,6 +1,63 @@
-# TS Blog FE
+# TS — Today Story (web)
 
-A Next.js front-end application with TypeScript, React, Tailwind CSS, and full tooling (ESLint, Prettier, Vitest, Husky). Runs locally or via Docker Compose.
+Front-end for **Today Story (TS)**, a Pinterest-style social network for sharing real-life experiences (travel, food, beauty, home…). Next.js App Router + TypeScript + Tailwind CSS, with ESLint, Prettier, Vitest and Husky. Talks to the Rails API in [`ts_blog_api`](https://github.com/trucanhtran/ts_blog_api).
+
+---
+
+## Quick start
+
+```bash
+cp .env.example .env.local   # optional — defaults work with mock data
+npm install
+npm run dev                  # http://localhost:3001
+```
+
+| Port | Service                                   |
+| ---- | ----------------------------------------- |
+| 3001 | This app (`npm run dev` / `npm run start`) |
+| 3000 | `ts_blog_api` (Rails) — `/api/v1/...`     |
+
+### Environment variables
+
+| Variable                | Default                        | Purpose                                                      |
+| ----------------------- | ------------------------------ | ------------------------------------------------------------ |
+| `NEXT_PUBLIC_API_URL`   | `http://localhost:3000/api/v1` | Base URL for axios (`src/lib/axios.ts`)                      |
+| `NEXT_PUBLIC_USE_MOCKS` | `true`                         | `false` = call the real API; otherwise the feed uses `src/mocks/` |
+| `NEXT_PUBLIC_APP_URL`   | `https://ts-blog.com`          | `metadataBase` for Open Graph / Twitter tags                 |
+
+---
+
+## Design system (Sprint 0)
+
+Tokens live in `src/theme/tokens.ts` and are exposed as Tailwind colours in `tailwind.config.ts`.
+
+| Token             | Hex       | Tailwind              | Use                                         |
+| ----------------- | --------- | --------------------- | ------------------------------------------- |
+| brand             | `#FF6688` | `bg-brand`            | Primary buttons, selected chips, accents    |
+| on-brand          | `#331122` | `text-on-brand`       | **Text on pink** (6.0:1). Never white on pink |
+| brand-strong      | `#CC1155` | `text-brand-strong`   | Pink links/text on white (5.6:1), focus ring |
+| brand-deep        | `#AA1144` | `text-brand-deep`     | Text on the pink tint (6.6:1)               |
+| tint              | `#FFEFF3` | `bg-tint`             | Soft pink surfaces                          |
+| ink / muted       | `#1F1F1F` / `#5F5F5F` | `text-ink` / `text-muted` | Body text / secondary text        |
+| line / surface    | `#E7E5E4` / `#F4F4F3` | `border-line` / `bg-surface` | Dividers / inputs, chips        |
+
+- Font: **Be Vietnam Pro** (400/500/600/700, latin + vietnamese) via `next/font`.
+- Logo: `src/components/brand/Logo.tsx` — note card with a folded corner + sparkles (`LogoMark` tones `pink` / `dark` / `plain`; ≤32px uses the single-sparkle version). Favicon: `src/app/icon.svg`.
+- Touch targets are at least 44px (buttons, chips, tab bar).
+
+### Building blocks
+
+| Path                                  | What                                                                   |
+| ------------------------------------- | ---------------------------------------------------------------------- |
+| `src/components/layout/AppShell.tsx`  | Desktop left rail + sticky top bar; mobile header + bottom tab bar     |
+| `src/components/ui/`                  | `Button`/`ButtonLink`, `Chip`, `Avatar`, `NoteCard`, `MasonryGrid`     |
+| `src/lib/masonry.ts`                  | Pure shortest-column placement (uses cover width/height)               |
+| `src/hooks/useFeed.ts`                | Cursor-paginated feed (`next_cursor`), reset on tab/topic change       |
+| `src/lib/notes.ts`, `src/lib/auth.ts` | API calls (`/posts`, `/auth/*`, `/me`) + normalisation                 |
+| `src/types/`                          | `Note`, `Author`, `Paginated<T>` — the API contract                    |
+| `src/mocks/notes.ts`                  | Mock feed with the same `{ data, meta: { next_cursor } }` envelope    |
+
+Routes: `/` (home feed), and placeholders for `/explore`, `/create`, `/notifications`, `/me`, `/notes/[id]` (built in later sprints). `/home` redirects to `/`.
 
 ---
 
@@ -18,7 +75,6 @@ A Next.js front-end application with TypeScript, React, Tailwind CSS, and full t
 | **Testing**     | Vitest            | 2.x     | Unit tests; jsdom, React Testing Library                             |
 | **Git hooks**   | Husky             | 9.x     | Pre-commit: lint + test                                              |
 | **Container**   | Docker            | -       | Multi-stage Dockerfile; Node 22 Alpine                               |
-| **UI library**  | Material UI (MUI) | 6.x     | Theme, App Router cache provider                                     |
 | **HTTP client** | Axios             | 1.x     | Configured in `src/lib/axios.ts`; base URL via `NEXT_PUBLIC_API_URL` |
 | **i18n**        | next-intl         | 3.x     | Messages in `src/i18n/messages/`; `useTranslations` / `getTranslations` |
 
@@ -50,21 +106,10 @@ npm run dev
 ```
 
 - Starts the Next.js dev server with **Turbopack**.
-- App: **http://localhost:3000**
+- App: **http://localhost:3001** (the Rails API uses 3000)
 - Hot reload on file changes.
-- Sample page (API + MUI): **http://localhost:3000/sample**
 
-**If `/sample` returns 404:**
-
-1. Stop the dev server (Ctrl+C), then clear cache and restart:
-   ```bash
-   rm -rf .next && npm run dev
-   ```
-2. Try without Turbopack (sometimes Turbopack misses new routes):
-   ```bash
-   npm run dev:no-turbopack
-   ```
-3. If you use `npm run start` (production), run `npm run build` first so `/sample` is included in the build.
+**If a new route returns 404:** stop the dev server, run `rm -rf .next && npm run dev`, or try `npm run dev:no-turbopack`.
 
 ---
 
@@ -150,7 +195,7 @@ Một service: build từ **Dockerfile** (target `dev`), mount source để hot 
 docker compose up
 ```
 
-- Cài dependency + chạy dev server. Hot reload, thêm file không cần build. **http://localhost:3000** — Dừng: `Ctrl+C`.
+- Cài dependency + chạy dev server. Hot reload, thêm file không cần build. **http://localhost:3001** — Dừng: `Ctrl+C`.
 
 **Chạy nền:**
 
@@ -171,18 +216,13 @@ docker compose down
 | `docker compose down`      | Dừng và xóa container |
 | `docker compose logs -f dev` | Xem log dev    |
 
-**Production:** Khi cần build image để deploy thì dùng Dockerfile: `docker build -t ts-blog-fe . && docker run -p 3000:3000 ts-blog-fe`.
+**Production:** Khi cần build image để deploy thì dùng Dockerfile: `docker build -t ts-blog-fe . && docker run -p 3001:3001 ts-blog-fe`.
 
 ---
 
 ## Git hooks (Husky)
 
-On `git commit`, the **pre-commit** hook runs:
-
-1. `npm run lint` — ESLint must pass.
-2. `npm run test` — Vitest must pass.
-
-If either fails, the commit is aborted. Fix lint/test issues and try again.
+On `git commit`, the **pre-commit** hook runs `npm run lint` — ESLint must pass, otherwise the commit is aborted. Run `npm test` yourself before pushing.
 
 Hooks are installed when you run `npm install` (via the `prepare` script).
 
@@ -192,21 +232,22 @@ Hooks are installed when you run `npm install` (via the `prepare` script).
 
 | Path                             | Purpose                                                |
 | -------------------------------- | ------------------------------------------------------ |
-| `src/app/`                       | Next.js App Router (layout, pages, globals.css)        |
-| `src/app/sample/`                | Sample page: MUI + API (JSONPlaceholder) — **/sample** |
-| `src/app/api-sample/`            | Same sample at **/api-sample**                         |
-| `src/components/`                | Shared components (e.g. `MuiProvider`)                 |
-| `src/lib/axios.ts`               | Axios instance: baseURL, request/response interceptors |
-| `src/lib/api.ts`                 | Common API: `apiGet`, `apiPost`, `apiPut`, `apiDelete` |
-| `src/theme/`                     | MUI theme (typography, palette)                        |
+| `src/app/`                       | App Router: root layout, `(main)` group inside AppShell |
+| `src/components/`                | Brand, layout (AppShell), UI kit, feed, icons          |
+| `src/hooks/`                     | Client hooks (`useFeed`)                               |
+| `src/lib/axios.ts`               | Axios instance: baseURL, bearer token interceptor      |
+| `src/lib/api.ts`                 | `apiGet/Post/Put/Patch/Delete`, `getApiErrorMessage`   |
+| `src/mocks/`                     | Mock data matching the API envelopes                   |
+| `src/theme/tokens.ts`            | Design tokens (colours)                                |
+| `src/types/`                     | API contract types                                     |
 | `src/i18n/`                      | i18n config, request, messages (en, vi)                |
 | `src/test/`                      | Test setup (e.g. Vitest + Testing Library)             |
 | `public/`                        | Static assets                                          |
 | `Dockerfile`                     | Multi-stage build; Node 22 Alpine; standalone output   |
-| `docker-compose.yml`             | Defines `app` service on port 3000                     |
+| `docker-compose.yml`             | Defines `dev` service on port 3001                     |
 | `eslint.config.mjs`              | ESLint flat config                                     |
 | `.prettierrc`, `.prettierignore` | Prettier config and ignore list                        |
-| `.husky/pre-commit`              | Pre-commit hook: lint + test                           |
+| `.husky/pre-commit`              | Pre-commit hook: lint                                  |
 | `.vscode/`                       | Suggested editor settings (format on save, ESLint)     |
 
 ---
@@ -233,13 +274,14 @@ Hooks are installed when you run `npm install` (via the `prepare` script).
 
 | Script                 | Description                                    |
 | ---------------------- | ---------------------------------------------- |
-| `npm run dev`          | Start dev server (Turbopack)                   |
+| `npm run dev`          | Start dev server (Turbopack) on port 3001      |
 | `npm run build`        | Production build                               |
-| `npm run start`        | Serve production build                         |
+| `npm run start`        | Serve production build on port 3001            |
 | `npm run lint`         | Run ESLint                                     |
 | `npm run lint:fix`     | Run ESLint with auto-fix                       |
+| `npm run typecheck`    | TypeScript check (`tsc --noEmit`)              |
 | `npm run format`       | Prettier: format files in `src`                |
 | `npm run format:check` | Prettier: check only (CI)                      |
-| `npm run test`         | Run tests once (used in pre-commit)            |
+| `npm run test`         | Run tests once                                 |
 | `npm run test:watch`   | Run tests in watch mode                        |
 | `npm run prepare`      | Install Husky hooks (runs after `npm install`) |
