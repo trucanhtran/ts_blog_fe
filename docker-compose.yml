@@ -11,9 +11,9 @@ services:
       - "3001:3001"
     environment:
       - WATCHPACK_POLLING=true
-      # The browser calls the Rails API directly (ts_blog_api on port 3000).
-      - NEXT_PUBLIC_API_URL=http://localhost:3000/api/v1
-      - NEXT_PUBLIC_USE_MOCKS=true
+      # NEXT_PUBLIC_API_URL / NEXT_PUBLIC_USE_MOCKS come from .env.local (see
+      # .env.example). Setting them here would override that file, so mocks
+      # could never be turned off. Defaults live in src/lib/env.ts.
 
 volumes:
   node_modules_dev:
