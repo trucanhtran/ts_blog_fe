@@ -1,17 +1,321 @@
 {
   "common": {
-    "appName": "TS Blog",
+    "appName": "TS",
     "loading": "Loading…",
     "refresh": "Refresh",
-    "error": "Something went wrong."
+    "retry": "Try again",
+    "error": "Something went wrong.",
+    "cancel": "Cancel"
+  },
+  "nav": {
+    "primary": "Main navigation",
+    "brandHome": "Today Story — Home",
+    "skipToContent": "Skip to content",
+    "home": "Home",
+    "explore": "Explore",
+    "create": "Create note",
+    "notifications": "Notifications",
+    "notificationsUnread": "Notifications, {count} new",
+    "me": "Profile",
+    "myProfile": "Your profile"
+  },
+  "search": {
+    "label": "Search Today Story",
+    "placeholder": "Search travel, food, skincare, decor…",
+    "submit": "Search"
   },
   "home": {
-    "title": "TS Blog",
-    "subtitle": "Next.js + TypeScript + React — run with Docker Compose",
-    "linkSample": "→ Sample page (API + MUI)"
+    "heading": "Today Story feed",
+    "tabsLabel": "Feed",
+    "tabs": {
+      "for_you": "For you",
+      "following": "Following",
+      "followingShort": "Following",
+      "nearby": "Nearby"
+    },
+    "topicsLabel": "Topics",
+    "feedLabel": "Notes",
+    "empty": "No notes here yet.",
+    "end": "You're all caught up",
+    "soon": {
+      "title": "Coming soon",
+      "following": "Notes from people you follow arrive in the next update.",
+      "nearby": "Notes near you arrive once Today Story supports locations."
+    }
   },
-  "sample": {
-    "title": "API Sample (Axios + MUI)",
-    "description": "Fetches posts from JSONPlaceholder via configured axios client."
+  "topics": {
+    "all": "All",
+    "travel": "Travel",
+    "food": "Food",
+    "beauty": "Beauty",
+    "fashion": "Fashion",
+    "home": "Home & decor",
+    "books": "Books",
+    "study": "Study",
+    "pets": "Pets",
+    "health": "Health",
+    "tech": "Tech"
+  },
+  "note": {
+    "save": "Save",
+    "saved": "Saved",
+    "saveNamed": "Save “{title}”",
+    "unsaveNamed": "Unsave “{title}”",
+    "likes": "{count, plural, one {# like} other {# likes}}",
+    "like": "Like",
+    "likeNamed": "Like “{title}”",
+    "likeError": "Couldn't like that. Please try again."
+  },
+  "pages": {
+    "explore": {
+      "title": "Explore"
+    },
+    "create": {
+      "title": "Create note"
+    },
+    "notifications": {
+      "title": "Notifications"
+    },
+    "me": {
+      "title": "Profile"
+    },
+    "note": {
+      "title": "Note details"
+    }
+  },
+  "comingSoon": {
+    "body": "This feature is being built and will arrive in an upcoming update.",
+    "backHome": "Back to home"
+  },
+  "auth": {
+    "close": "Close",
+    "terms": "By continuing, you agree to Today Story's Terms of Service and Privacy Policy.",
+    "email": "Email",
+    "emailPlaceholder": "you@email.com",
+    "password": "Password",
+    "passwordPlaceholder": "At least 8 characters",
+    "show": "Show",
+    "hide": "Hide",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "name": "Display name",
+    "namePlaceholder": "e.g. Minh Thu",
+    "username": "Username",
+    "usernamePlaceholder": "e.g. minhthu",
+    "usernameHint": "3–30 characters: lowercase letters, numbers, _ or .",
+    "login": {
+      "title": "Welcome to Today Story",
+      "subtitle": "Keep and share your everyday experiences",
+      "submit": "Sign in",
+      "submitting": "Signing in…",
+      "noAccount": "No account yet?",
+      "toSignup": "Sign up"
+    },
+    "signup": {
+      "title": "Create your Today Story account",
+      "subtitle": "Start sharing your experiences",
+      "submit": "Sign up",
+      "submitting": "Creating account…",
+      "hasAccount": "Already have an account?",
+      "toLogin": "Sign in"
+    },
+    "errors": {
+      "network": "Can't reach the server. Check your connection and try again.",
+      "invalidCredentials": "Wrong email or password.",
+      "rateLimited": "Too many attempts. Wait a moment and try again.",
+      "generic": "Something went wrong. Please try again.",
+      "required": {
+        "name": "Enter a display name.",
+        "username": "Enter a username.",
+        "email": "Enter your email.",
+        "password": "Enter your password."
+      },
+      "invalid": {
+        "name": "That display name isn't valid.",
+        "username": "Usernames are 3–30 characters: lowercase letters, numbers, _ or .",
+        "email": "Enter an email like you@email.com.",
+        "password": "That password isn't valid."
+      },
+      "taken": {
+        "name": "That name is taken.",
+        "username": "That username is taken.",
+        "email": "That email is already registered.",
+        "password": "That password isn't valid."
+      },
+      "length": {
+        "name": "Display name is too long.",
+        "username": "Usernames need 3–30 characters.",
+        "email": "Email is too long.",
+        "password": "Passwords need 8 to 72 characters."
+      }
+    }
+  },
+  "account": {
+    "signIn": "Sign in",
+    "signUp": "Sign up",
+    "signOut": "Sign out",
+    "signedOut": "You're signed out.",
+    "menuFor": "Account: {name}",
+    "guestTitle": "Sign in to see your profile",
+    "guestBody": "Saving, liking and commenting need a Today Story account."
+  },
+  "detail": {
+    "close": "Close",
+    "back": "Back",
+    "share": "Share",
+    "linkCopied": "Link copied.",
+    "delete": "Delete note",
+    "deleted": "Note deleted.",
+    "deleteError": "Couldn't delete the note. Please try again.",
+    "draft": "Draft",
+    "commentAction": "Comment",
+    "notFound": {
+      "title": "Note not found",
+      "body": "This note was deleted or you can't see it.",
+      "home": "Back to home"
+    },
+    "confirmDelete": {
+      "title": "Delete this note?",
+      "body": "The note, its images and comments will be deleted for good.",
+      "confirm": "Delete"
+    },
+    "carousel": {
+      "role": "carousel",
+      "slide": "image",
+      "label": "Note images",
+      "position": "Image {current} of {total}",
+      "alt": "{title} — image {current}/{total}",
+      "previous": "Previous image",
+      "next": "Next image"
+    },
+    "comments": {
+      "heading": "{count, plural, one {# comment} other {# comments}}",
+      "empty": "No comments yet. Be the first!",
+      "more": "Show more comments",
+      "authorBadge": "Author",
+      "deletedUser": "Deleted account",
+      "delete": "Delete",
+      "deleteNamed": "Delete {name}'s comment",
+      "deleted": "Comment deleted.",
+      "deleteError": "Couldn't delete the comment.",
+      "confirmTitle": "Delete this comment?",
+      "confirmBody": "The comment will be deleted for good.",
+      "loadError": "Couldn't load comments.",
+      "signInPrompt": "Sign in to like and comment.",
+      "signIn": "Sign in",
+      "label": "Write a comment",
+      "placeholder": "Add a comment…",
+      "send": "Send comment",
+      "sendError": "Couldn't send the comment."
+    }
+  },
+  "create": {
+    "title": "Create note",
+    "saveDraft": "Save draft",
+    "publish": "Publish",
+    "published": "Note published.",
+    "draftSaved": "Draft saved.",
+    "submitError": "Couldn't save the note. Please try again.",
+    "status": {
+      "publishing": "Publishing…",
+      "saving": "Saving draft…",
+      "uploading": "Uploading {count, plural, one {# image} other {# images}}…",
+      "failed": "{count, plural, one {# image} other {# images}} failed to upload: retry or remove.",
+      "needTitle": "Add a title to publish."
+    },
+    "fields": {
+      "title": "Title",
+      "titlePlaceholder": "e.g. 3 days in Da Lat for 2 million VND",
+      "titleHint": "Tip: mention the place, cost or time",
+      "content": "Content",
+      "contentPlaceholder": "Tell your experience: where you went, what you did, how much it cost, what to watch out for…",
+      "topic": "Topic",
+      "noTopic": "No topic",
+      "counter": "{count} of {max} characters"
+    },
+    "images": {
+      "dropTitle": "Drag and drop images here",
+      "full": "9 images added",
+      "hint": "Up to {max} JPG, PNG or WebP images, 10 MB each. Portrait 3:4 looks best in the grid.",
+      "choose": "Choose from device",
+      "selected": "Selected images ({count}/{max})",
+      "coverHint": "The first image is the cover",
+      "cover": "Cover",
+      "position": "Image {n}",
+      "thumbAlt": "Image {n}: {name}",
+      "uploading": "Uploading {name}",
+      "uploadError": "Upload failed",
+      "retry": "Retry",
+      "retryNamed": "Retry {name}",
+      "remove": "Remove {label}",
+      "moveLeft": "Move {label} left",
+      "moveRight": "Move {label} right",
+      "add": "Add image",
+      "reject": {
+        "type": "“{name}”: only JPG, PNG or WebP images.",
+        "size": "“{name}”: larger than 10 MB.",
+        "count": "You can add up to {max} images; skipped {count}."
+      }
+    }
+  },
+  "profile": {
+    "share": "Share profile",
+    "editProfile": "Edit profile",
+    "linkCopied": "Profile link copied.",
+    "stats": {
+      "notes": "{count, plural, one {<b>{n}</b> note} other {<b>{n}</b> notes}}",
+      "likes": "{count, plural, one {<b>{n}</b> like} other {<b>{n}</b> likes}}"
+    },
+    "tabsLabel": "Profile content",
+    "tabs": {
+      "notes": "Notes · {count}",
+      "likes": "Liked"
+    },
+    "notesLabel": "Notes by {name}",
+    "empty": "No notes yet.",
+    "emptyOwn": "You haven't posted a note yet. Share your first experience!",
+    "emptyLikes": "You haven't liked any notes yet.",
+    "missingTitle": "User not found",
+    "missingBody": "Nobody goes by @{username}.",
+    "backHome": "Back to home",
+    "edit": {
+      "title": "Edit profile",
+      "close": "Close",
+      "changeAvatar": "Change photo",
+      "removeAvatar": "Remove photo",
+      "uploading": "Uploading…",
+      "bio": "Bio",
+      "bioPlaceholder": "A few lines about you: where you go, what you like…",
+      "cancel": "Cancel",
+      "save": "Save",
+      "saving": "Saving…",
+      "saved": "Profile updated.",
+      "avatarErrors": {
+        "type": "Only JPEG, PNG or WebP images.",
+        "size": "Images can be up to 10 MB.",
+        "upload": "Couldn't upload the photo, please try again."
+      }
+    }
+  },
+  "explore": {
+    "title": "Explore",
+    "topicTitle": "Topic: {topic}",
+    "resultsFor": "Results for “{query}”",
+    "noteCount": "{count, plural, one {{n} note} other {{n} notes}}",
+    "clear": "Clear search",
+    "tabsLabel": "Result type",
+    "tabs": {
+      "notes": "Notes",
+      "people": "People",
+      "topics": "Topics"
+    },
+    "topicsLabel": "Topics",
+    "related": "Related topics and people",
+    "seeTopic": "See notes in this topic",
+    "emptyNotes": "No notes match “{query}”.",
+    "emptyBrowse": "No notes here yet.",
+    "emptyPeople": "Nobody matches “{query}”.",
+    "emptyTopics": "No topics match “{query}”.",
+    "loadMore": "Load more"
   }
 }

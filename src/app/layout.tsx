@@ -1,50 +1,54 @@
 // import next
 import type { Metadata } from "next";
-import { Roboto } from "next/font/google";
+import { Be_Vietnam_Pro } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
-import { getMessages } from "next-intl/server";
+import { getLocale, getMessages } from "next-intl/server";
+
+// import component
+import { Providers } from "@/components/providers/Providers";
 
 // import styles
 import "@/app/globals.css";
 
-// import component
-import MuiProvider from "@/components/MuiProvider";
+// import theme
+import { colors } from "@/theme/tokens";
 
-const roboto = Roboto({
-  weight: ["300", "400", "500", "700"],
-  subsets: ["latin"],
+const beVietnamPro = Be_Vietnam_Pro({
+  weight: ["400", "500", "600", "700"],
+  subsets: ["latin", "vietnamese"],
   display: "swap",
-  variable: "--font-roboto",
+  variable: "--font-be-vietnam-pro",
 });
+
+const APP_NAME = "TS — Today Story";
+const APP_DESCRIPTION = "Chia sẻ trải nghiệm thật mỗi ngày: du lịch, ẩm thực, làm đẹp, nhà cửa…";
 
 export const viewport = {
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
   viewportFit: "cover" as const,
-  themeColor: "#1976d2",
+  themeColor: colors.brand,
   colorScheme: "light",
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL ?? "https://ts-blog.com"),
-  title: "TS Blog",
-  description: "Next.js + TypeScript + React",
-  icons: {
-    icon: "/images/favicon.ico",
+  title: {
+    default: APP_NAME,
+    template: "%s · TS",
   },
+  description: APP_DESCRIPTION,
   twitter: {
     card: "summary_large_image",
-    title: "TS Blog",
-    description: "Next.js + TypeScript + React",
+    title: APP_NAME,
+    description: APP_DESCRIPTION,
     images: ["/images/twitter-card.png"],
   },
   openGraph: {
     type: "website",
     url: "https://ts-blog.com",
-    title: "TS Blog",
-    description: "Next.js + TypeScript + React",
+    title: APP_NAME,
+    description: APP_DESCRIPTION,
     images: ["/images/open-graph.png"],
   },
   alternates: {
@@ -58,14 +62,14 @@ export const metadata: Metadata = {
   formatDetection: {
     email: false,
   },
-  authors: [{ name: "TS Blog", url: "https://ts-blog.com" }],
-  creator: "TS Blog",
-  publisher: "TS Blog",
-  category: "technology",
-  keywords: ["Next.js", "TypeScript", "React"],
-  applicationName: "TS Blog",
+  authors: [{ name: "Today Story", url: "https://ts-blog.com" }],
+  creator: "Today Story",
+  publisher: "Today Story",
+  category: "social",
+  keywords: ["Today Story", "TS", "chia sẻ trải nghiệm", "du lịch", "ẩm thực", "làm đẹp"],
+  applicationName: "TS",
   appleWebApp: {
-    title: "TS Blog",
+    title: "TS",
     statusBarStyle: "black-translucent",
   },
 };
@@ -75,13 +79,14 @@ const RootLayout = async ({
 }: Readonly<{
   children: React.ReactNode;
 }>) => {
+  const locale = await getLocale();
   const messages = await getMessages();
 
   return (
-    <html lang="vi" className={roboto.variable}>
-      <body className="antialiased min-h-screen">
-        <NextIntlClientProvider messages={messages}>
-          <MuiProvider>{children}</MuiProvider>
+    <html lang={locale} className={beVietnamPro.variable}>
+      <body className="min-h-screen">
+        <NextIntlClientProvider locale={locale} messages={messages}>
+          <Providers>{children}</Providers>
         </NextIntlClientProvider>
       </body>
     </html>
