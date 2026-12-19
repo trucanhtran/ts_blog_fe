@@ -316,6 +316,23 @@ Hooks are installed when you run `npm install` (via the `prepare` script).
 
 ---
 
+## Deploy (Vercel, free)
+
+The web app deploys to Vercel's Hobby plan as is (Next.js preset, default build command). The
+API, database and image storage are set up first: see `DEPLOY.md` in ts_blog_api for the whole
+free setup (Render + Neon + Supabase Storage + Vercel). Project environment variables:
+
+| Variable                | Value                                 |
+| ----------------------- | ------------------------------------- |
+| `NEXT_PUBLIC_API_URL`   | `https://<api>.onrender.com/api/v1`   |
+| `NEXT_PUBLIC_USE_MOCKS` | `false`                               |
+| `NEXT_PUBLIC_APP_URL`   | `https://<project>.vercel.app`        |
+
+`NEXT_PUBLIC_*` values are inlined at build time: redeploy after changing them. The API only
+accepts requests from the origins in its `CORS_ORIGINS`, so add the Vercel domain there.
+
+---
+
 ## Configuration summary
 
 - **ESLint:** Next.js, TypeScript, Prettier (plugin + config-prettier); `prettier/prettier` as warning.
