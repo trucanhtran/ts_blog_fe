@@ -1,7 +1,13 @@
 // Notes ("posts" in the API) data access. Every call switches to mock data when USE_MOCKS.
 
 // import lib
-import { apiDelete, apiGet, apiPatch, apiPost } from "@/lib/api";
+import {
+  likesApi,
+  postsApi,
+  type ApiImage,
+  type ApiPost,
+  type ApiPostDetail,
+} from "@/lib/apiClient";
 import { USE_MOCKS } from "@/lib/env";
 
 // import mocks
@@ -59,6 +65,22 @@ export const normalizeNote = (raw: RawNote): Note => {
   };
 };
 
+/** Image size, for a generated-client image whose dimensions the API could not read. */
+const imageSize = (image: ApiImage) => ({ width: image.width ?? 1, height: image.height ?? 1 });
+
+/** A post from the generated client as a RawNote: its nullable fields become missing ones. */
+export const fromApiPost = (post: ApiPost | ApiPostDetail): RawNote => ({
+  ...post,
+  content: post.content ?? undefined,
+  summary: post.summary ?? undefined,
+  author: post.author ?? undefined,
+  cover: post.cover ? { url: post.cover.url, ...imageSize(post.cover) } : null,
+  images:
+    "images" in post
+      ? post.images.map((image) => ({ url: image.url, ...imageSize(image) }))
+      : undefined,
+});
+
 export const normalizeNoteDetail = (raw: RawNote): NoteDetail => ({
   ...normalizeNote(raw),
   images: (raw.images ?? []).filter((image) => Boolean(image?.url)),
@@ -80,16 +102,14 @@ export const fetchNotes = async ({
 }: FetchNotesParams = {}): Promise<Paginated<Note>> => {
   if (USE_MOCKS) return getMockNotesPage({ cursor, perPage, tab, topic });
 
-  const page = await apiGet<Paginated<RawNote>>("/posts", {
-    params: {
-      cursor: cursor ?? undefined,
-      per_page: perPage,
-      topic: topic === "all" ? undefined : topic,
-    },
+  const { data: page } = await postsApi.listPosts({
+    cursor: cursor ?? undefined,
+    perPage,
+    topic: topic === "all" ? undefined : topic,
   });
 
   return {
-    data: (page.data ?? []).map(normalizeNote),
+    data: (page.data ?? []).map((post) => normalizeNote(fromApiPost(post))),
     meta: { next_cursor: page.meta?.next_cursor ?? null },
   };
 };
@@ -100,7 +120,8 @@ export const fetchNote = async (id: number): Promise<NoteDetail> => {
     const viewer = await mockGetMe().catch(() => null);
     return getMockNote(id, viewer?.id ?? null);
   }
-  return normalizeNoteDetail(await apiGet<RawNote>(`/posts/${id}`));
+  const { data } = await postsApi.getPost({ id });
+  return normalizeNoteDetail(fromApiPost(data));
 };
 
 /** POST /posts */
@@ -112,23 +133,27 @@ export const createNote = async (
     const me = author ?? (await mockGetMe());
     return createMockNote(input, me);
   }
-  return normalizeNoteDetail(await apiPost<RawNote>("/posts", { post: input }));
+  const { data } = await postsApi.createPost({ postInput: { post: input } });
+  return normalizeNoteDetail(fromApiPost(data));
 };
 
 /** PATCH /posts/:id (image_ids replaces the set). */
-export const updateNote = async (id: number, input: Partial<NoteInput>): Promise<NoteDetail> =>
-  normalizeNoteDetail(await apiPatch<RawNote>(`/posts/${id}`, { post: input }));
+export const updateNote = async (id: number, input: Partial<NoteInput>): Promise<NoteDetail> => {
+  const { data } = await postsApi.updatePost({ id, postInput: { post: input } });
+  return normalizeNoteDetail(fromApiPost(data));
+};
 
 /** DELETE /posts/:id */
 export const deleteNote = async (id: number): Promise<void> => {
   if (USE_MOCKS) return deleteMockNote(id);
-  await apiDelete(`/posts/${id}`);
+  await postsApi.deletePost({ id });
 };
 
 /** POST or DELETE /posts/:id/like — idempotent. */
 export const setNoteLiked = async (id: number, liked: boolean): Promise<LikeResult> => {
   if (USE_MOCKS) return setMockLike(id, liked);
-  return liked
-    ? apiPost<LikeResult>(`/posts/${id}/like`)
-    : apiDelete<LikeResult>(`/posts/${id}/like`);
+  const { data } = liked
+    ? await likesApi.likePost({ postId: id })
+    : await likesApi.unlikePost({ postId: id });
+  return data;
 };

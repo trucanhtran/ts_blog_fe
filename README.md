@@ -77,6 +77,24 @@ Real-API mode (`NEXT_PUBLIC_USE_MOCKS=false`) only calls `GET /posts` for "Dành
 
 Mock mode signs in with any email and a password of 8+ characters (signing up as username `taken` shows the 422 path). Mock likes, comments and new notes live in memory until the tab reloads.
 
+### Generated API client
+
+Real-API calls go through `@ts-blog/api-client`, a typed client generated from the API's
+OpenAPI spec (`swagger/v1/swagger.yaml` in `ts_blog_api`, browsable at
+http://localhost:3000/api-docs). It is installed from `vendor/ts-blog-api-client-1.0.0.tgz`;
+`src/lib/apiClient.ts` creates the API classes on the shared axios setup, and the data
+functions in `src/lib/` (`notes`, `auth`, `comments`, `topics`, `uploads`) call them.
+
+After an API change, rebuild the client in `ts_blog_api` and reinstall it here:
+
+```bash
+make openapi-pack-typescript                                     # in ts_blog_api
+cp clients/ts-blog-api-client-1.0.0.tgz ../ts_blog_fe/vendor/      # in ts_blog_api
+npm install                                                       # in ts_blog_fe
+```
+
+The Docker dev container runs `npm install` on start, so restarting it is enough there.
+
 ---
 
 ## Tech Stack & Versions
@@ -253,7 +271,8 @@ Hooks are installed when you run `npm install` (via the `prepare` script).
 | `src/app/`                       | App Router: root layout, `(main)` group inside AppShell |
 | `src/components/`                | Brand, layout (AppShell), UI kit, feed, icons           |
 | `src/hooks/`                     | Client hooks (`useFeed`)                                |
-| `src/lib/axios.ts`               | Axios instance: baseURL, bearer token interceptor       |
+| `src/lib/axios.ts`               | Axios instances: baseURL, bearer token interceptor      |
+| `src/lib/apiClient.ts`           | Generated API client (`@ts-blog/api-client`), see below |
 | `src/lib/api.ts`                 | `apiGet/Post/Put/Patch/Delete`, `getApiErrorMessage`    |
 | `src/mocks/`                     | Mock data matching the API envelopes                    |
 | `src/theme/tokens.ts`            | Design tokens (colours)                                 |

@@ -4,6 +4,8 @@ FROM node:22-alpine
 
 WORKDIR /app
 COPY package.json package-lock.json* ./
+# The generated API client (@ts-blog/api-client) is installed from vendor/*.tgz.
+COPY vendor ./vendor
 RUN --mount=type=cache,target=/root/.npm \
     npm install
 

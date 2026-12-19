@@ -1,7 +1,7 @@
 // Image uploads for notes: validated in the browser, then POST /uploads (multipart).
 
 // import lib
-import { api } from "@/lib/axios";
+import { uploadsApi } from "@/lib/apiClient";
 import { USE_MOCKS } from "@/lib/env";
 
 // import mocks
@@ -23,10 +23,7 @@ export const validateImageFile = (file: Pick<File, "type" | "size">): ImageRejec
   return null;
 };
 
-/**
- * POST /uploads with field `file`. The default JSON content type would make axios turn the
- * FormData into JSON, so the request sets multipart explicitly (the browser adds the boundary).
- */
+/** POST /uploads (multipart, field `file`), with upload progress. */
 export const uploadImage = async (
   file: File,
   {
@@ -36,14 +33,14 @@ export const uploadImage = async (
 ): Promise<UploadResult> => {
   if (USE_MOCKS) return mockUpload(file, previewUrl, onProgress);
 
-  const body = new FormData();
-  body.append("file", file);
-  const { data } = await api.post<UploadResult>("/uploads", body, {
-    headers: { "Content-Type": "multipart/form-data" },
-    timeout: 120_000,
-    onUploadProgress: (event) => {
-      if (event.total) onProgress?.(Math.round((event.loaded / event.total) * 100));
-    },
-  });
+  const { data } = await uploadsApi.createUpload(
+    { file },
+    {
+      timeout: 120_000,
+      onUploadProgress: (event) => {
+        if (event.total) onProgress?.(Math.round((event.loaded / event.total) * 100));
+      },
+    }
+  );
   return data;
 };

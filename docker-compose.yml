@@ -9,6 +9,9 @@ services:
       - node_modules_dev:/app/node_modules
     ports:
       - "3001:3001"
+    # node_modules lives in a volume, so install on start to pick up dependency
+    # changes (e.g. a new vendor/ts-blog-api-client tarball) without a rebuild.
+    command: sh -lc "npm install --no-audit --no-fund && npm run dev:no-turbopack"
     environment:
       - WATCHPACK_POLLING=true
       # NEXT_PUBLIC_API_URL / NEXT_PUBLIC_USE_MOCKS come from .env.local (see

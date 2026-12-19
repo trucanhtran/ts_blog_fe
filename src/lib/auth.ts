@@ -2,7 +2,7 @@
 // request interceptor. In mock mode a fake session is kept in localStorage instead.
 
 // import lib
-import { apiDelete, apiGet, apiPost } from "@/lib/api";
+import { authApi } from "@/lib/apiClient";
 import { USE_MOCKS } from "@/lib/env";
 import { clearToken, setToken } from "@/lib/token";
 
@@ -10,7 +10,7 @@ import { clearToken, setToken } from "@/lib/token";
 import { MOCK_TOKEN, mockGetMe, mockSignIn, mockSignOut, mockSignUp } from "@/mocks/auth";
 
 // import types
-import type { AuthResponse, CurrentUser } from "@/types/user";
+import type { CurrentUser } from "@/types/user";
 
 export interface SignUpInput {
   username: string;
@@ -36,9 +36,9 @@ export const signUp = async (input: SignUpInput): Promise<CurrentUser> => {
     setToken(MOCK_TOKEN);
     return user;
   }
-  const res = await apiPost<AuthResponse>("/auth/sign_up", { user: input });
-  setToken(res.token);
-  return res.user;
+  const { data } = await authApi.signUp({ signUpInput: { user: input } });
+  setToken(data.token);
+  return data.user;
 };
 
 /** POST /auth/sign_in { email, password } → { token, user } */
@@ -48,21 +48,21 @@ export const signIn = async (input: SignInInput): Promise<CurrentUser> => {
     setToken(MOCK_TOKEN);
     return user;
   }
-  const res = await apiPost<AuthResponse>("/auth/sign_in", input);
-  setToken(res.token);
-  return res.user;
+  const { data } = await authApi.signIn({ signInInput: input });
+  setToken(data.token);
+  return data.user;
 };
 
 /** DELETE /auth/sign_out — always clears the local token. */
 export const signOut = async (): Promise<void> => {
   try {
     if (USE_MOCKS) await mockSignOut();
-    else await apiDelete("/auth/sign_out");
+    else await authApi.signOut();
   } finally {
     clearToken();
   }
 };
 
 /** GET /me */
-export const getMe = (): Promise<CurrentUser> =>
-  USE_MOCKS ? mockGetMe() : apiGet<CurrentUser>("/me");
+export const getMe = async (): Promise<CurrentUser> =>
+  USE_MOCKS ? mockGetMe() : (await authApi.getMe()).data;

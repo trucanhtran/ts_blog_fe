@@ -2,7 +2,11 @@ import { fireEvent, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 // Real-API mode: the API has no "following" / "nearby" feeds yet.
-vi.mock("@/lib/env", () => ({ USE_MOCKS: false, API_URL: "http://api.test/api/v1" }));
+vi.mock("@/lib/env", () => ({
+  USE_MOCKS: false,
+  API_URL: "http://api.test/api/v1",
+  API_ORIGIN: "http://api.test",
+}));
 const fetchNotes = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/notes", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/notes")>()),
