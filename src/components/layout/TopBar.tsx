@@ -2,6 +2,7 @@
 
 // import next
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 
 // import component
@@ -9,6 +10,9 @@ import { AccountMenu } from "@/components/account/AccountMenu";
 import { LogoMark } from "@/components/brand/Logo";
 import { PlusIcon, SearchIcon } from "@/components/icons";
 import { ButtonLink } from "@/components/ui/Button";
+
+// import lib
+import { searchHref } from "@/lib/paths";
 
 /**
  * Sticky top bar.
@@ -18,6 +22,7 @@ import { ButtonLink } from "@/components/ui/Button";
 export const TopBar = () => {
   const t = useTranslations("nav");
   const ts = useTranslations("search");
+  const router = useRouter();
 
   return (
     <>
@@ -25,6 +30,12 @@ export const TopBar = () => {
         <form
           role="search"
           action="/explore"
+          onSubmit={(event) => {
+            // Navigate in the app; `action` stays as the no-JavaScript fallback.
+            event.preventDefault();
+            const q = new FormData(event.currentTarget).get("q");
+            router.push(searchHref(typeof q === "string" ? q : ""));
+          }}
           className="flex h-12 min-w-0 flex-1 items-center gap-1 rounded-full bg-surface pl-1 pr-5 focus-within:ring-2 focus-within:ring-brand-strong"
         >
           <button

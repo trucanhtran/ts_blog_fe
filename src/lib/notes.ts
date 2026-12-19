@@ -37,6 +37,8 @@ export interface FetchNotesParams {
   perPage?: number;
   tab?: FeedTab;
   topic?: Topic;
+  /** Search title and content (GET /posts?q=); the page then has meta.total. */
+  q?: string;
 }
 
 /** Raw post as the API returns it; older API versions may omit some fields. */
@@ -99,18 +101,24 @@ export const fetchNotes = async ({
   perPage = 20,
   tab = "for_you",
   topic = "all",
+  q,
 }: FetchNotesParams = {}): Promise<Paginated<Note>> => {
-  if (USE_MOCKS) return getMockNotesPage({ cursor, perPage, tab, topic });
+  const query = q?.trim() || undefined;
+  if (USE_MOCKS) return getMockNotesPage({ cursor, perPage, tab, topic, q: query });
 
   const { data: page } = await postsApi.listPosts({
     cursor: cursor ?? undefined,
     perPage,
     topic: topic === "all" ? undefined : topic,
+    q: query,
   });
 
   return {
     data: (page.data ?? []).map((post) => normalizeNote(fromApiPost(post))),
-    meta: { next_cursor: page.meta?.next_cursor ?? null },
+    meta: {
+      next_cursor: page.meta?.next_cursor ?? null,
+      ...(page.meta?.total !== undefined ? { total: page.meta.total } : {}),
+    },
   };
 };
 

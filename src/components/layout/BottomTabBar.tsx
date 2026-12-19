@@ -31,7 +31,7 @@ export const BottomTabBar = ({ notificationCount = 0 }: BottomTabBarProps) => {
     >
       <ul className="flex h-tabbar items-stretch">
         {NAV_ITEMS.map(({ key, href, icon: Icon }) => {
-          const active = isActivePath(href, pathname);
+          const active = isActivePath(href, pathname, user?.username);
           const isCreate = key === "create";
           const label =
             key === "notifications" && notificationCount > 0

@@ -16,6 +16,8 @@ export type FeedStatus = "idle" | "loading" | "error";
 export interface UseFeedOptions {
   tab?: FeedTab;
   topic?: Topic;
+  /** Search query (GET /posts?q=); changing it resets the list. */
+  query?: string;
   perPage?: number;
   /** When false nothing is fetched and the list stays empty (e.g. a tab the API lacks). */
   enabled?: boolean;
@@ -28,6 +30,8 @@ export interface UseFeedResult {
   status: FeedStatus;
   error: string | null;
   hasMore: boolean;
+  /** How many notes match, for search results (`null` when the API does not say). */
+  total: number | null;
   /** Load the next page (no-op while loading or when exhausted). Also used to retry. */
   loadMore: () => Promise<void>;
 }
@@ -39,6 +43,7 @@ export interface UseFeedResult {
 export const useFeed = ({
   tab = "for_you",
   topic = "all",
+  query,
   perPage = 20,
   enabled = true,
   fetcher = fetchNotes,
@@ -47,6 +52,7 @@ export const useFeed = ({
   const [status, setStatus] = useState<FeedStatus>("idle");
   const [error, setError] = useState<string | null>(null);
   const [hasMore, setHasMore] = useState(true);
+  const [total, setTotal] = useState<number | null>(null);
 
   const generation = useRef(0);
   const cursor = useRef<string | null>(null);
@@ -61,8 +67,9 @@ export const useFeed = ({
     setError(null);
 
     try {
-      const page = await fetcher({ cursor: cursor.current, perPage, tab, topic });
+      const page = await fetcher({ cursor: cursor.current, perPage, tab, topic, q: query });
       if (gen !== generation.current) return;
+      if (page.meta.total !== undefined) setTotal(page.meta.total);
       cursor.current = page.meta.next_cursor;
       more.current = page.meta.next_cursor !== null;
       setNotes((prev) => {
@@ -78,7 +85,7 @@ export const useFeed = ({
     } finally {
       if (gen === generation.current) busy.current = false;
     }
-  }, [fetcher, perPage, tab, topic]);
+  }, [fetcher, perPage, tab, topic, query]);
 
   useEffect(() => {
     generation.current += 1;
@@ -87,6 +94,7 @@ export const useFeed = ({
     more.current = enabled;
     setNotes([]);
     setHasMore(enabled);
+    setTotal(null);
     setStatus("idle");
     setError(null);
     if (enabled) void loadMore();
@@ -112,7 +120,7 @@ export const useFeed = ({
     []
   );
 
-  return { notes, status, error, hasMore, loadMore };
+  return { notes, status, error, hasMore, total, loadMore };
 };
 
 export default useFeed;

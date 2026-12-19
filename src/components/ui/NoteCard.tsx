@@ -11,6 +11,7 @@ import { BookmarkIcon, ImageIcon } from "@/components/icons";
 import { LikeButton } from "@/components/note/LikeButton";
 import { Avatar } from "@/components/ui/Avatar";
 import { Button } from "@/components/ui/Button";
+import { HighlightedText } from "@/components/ui/HighlightedText";
 
 // import hooks
 import { useNoteLike } from "@/hooks/useNoteLike";
@@ -32,12 +33,21 @@ export interface NoteCardProps {
   /** Total items, or -1 when unknown (more pages). */
   setSize?: number;
   onToggleSave?: (note: Note, saved: boolean) => void;
+  /** Search query whose words are marked in the title. */
+  highlight?: string;
   className?: string;
 }
 
 export const noteHref = (note: Pick<Note, "id">) => `/notes/${note.id}`;
 
-export const NoteCard = ({ note, posInSet, setSize, onToggleSave, className }: NoteCardProps) => {
+export const NoteCard = ({
+  note,
+  posInSet,
+  setSize,
+  onToggleSave,
+  highlight,
+  className,
+}: NoteCardProps) => {
   const t = useTranslations("note");
   const [saved, setSaved] = useState(note.saved);
   const like = useNoteLike(note);
@@ -119,7 +129,7 @@ export const NoteCard = ({ note, posInSet, setSize, onToggleSave, className }: N
             href={noteHref(note)}
             className="text-ink after:absolute after:inset-0 after:rounded-xl after:content-[''] hover:text-ink focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-brand-strong md:after:rounded-2xl"
           >
-            {note.title}
+            <HighlightedText text={note.title} query={highlight} />
           </Link>
         </h3>
         <div className="mt-1.5 flex items-center gap-1.5 text-xs text-muted">

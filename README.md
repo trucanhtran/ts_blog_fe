@@ -67,7 +67,7 @@ Routes: `/` (home feed), and placeholders for `/explore`, `/create`, `/notificat
 | `/create`                                         | Signed-in only (`RequireAuth`); images upload at once (`POST /uploads`), then `POST /posts` |
 | `/notes/[id]`                                     | Full page on a direct visit                                                                 |
 | `src/app/(main)/@modal/(.)notes/[id]`             | The same note as a modal over the feed (intercepting + parallel routes)                     |
-| `/me`                                             | Who is signed in + sign out (full profile in Sprint 2)                                      |
+| `/me`                                             | Your profile (`/u/<username>`), or sign in / sign up when signed out                        |
 | `src/components/providers/AuthProvider.tsx`       | `useAuth()`: token in `localStorage.token`, `GET /me` on load, a 401 clears the session     |
 | `src/components/note/LikeButton.tsx` + `LikeIcon` | The like control (sparkle from the logo). Swap the icon here only                           |
 | `src/hooks/useNoteLike.ts`                        | Optimistic like/unlike with rollback; signed-out users go to `/login?next=…`                |
@@ -76,6 +76,20 @@ Routes: `/` (home feed), and placeholders for `/explore`, `/create`, `/notificat
 Real-API mode (`NEXT_PUBLIC_USE_MOCKS=false`) only calls `GET /posts` for "Dành cho bạn"; the "Đang theo dõi" and "Gần bạn" tabs show "Sắp có" until the API serves them.
 
 Mock mode signs in with any email and a password of 8+ characters (signing up as username `taken` shows the 422 path). Mock likes, comments and new notes live in memory until the tab reloads.
+
+## Sprint 2: profile and search
+
+| Route / path                                   | What                                                                                         |
+| ---------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `/u/[username]`                                | Profile: avatar, bio, note and like counts; tabs "Note" and (your own) "Đã thích"            |
+| `src/components/profile/EditProfileDialog.tsx` | `PATCH /me`: name, username, bio, avatar (uploaded with `POST /uploads`); sends changes only |
+| `/explore`                                     | Topic chips and notes by topic (`?topic=`)                                                   |
+| `/explore?q=…&tab=notes\|people\|topics`       | Search: notes (`GET /posts?q=`, with the total), people (`GET /users?q=`), topics            |
+| `src/lib/search.ts`                            | Case- and accent-insensitive matching and highlighting ("da lat" marks "Đà Lạt")             |
+
+The API ignores accents as well, so results and highlights agree. Topics are matched in the
+browser (there are ten). Following people, collections ("Lưu") and the search filters in the
+wireframe come in later sprints. On mobile, sign out is on your own profile.
 
 ### Generated API client
 
@@ -90,10 +104,13 @@ After an API change, rebuild the client in `ts_blog_api` and reinstall it here:
 ```bash
 make openapi-pack-typescript                                     # in ts_blog_api
 cp clients/ts-blog-api-client-1.0.0.tgz ../ts_blog_fe/vendor/      # in ts_blog_api
-npm install                                                       # in ts_blog_fe
+npm install ./vendor/ts-blog-api-client-1.0.0.tgz                 # in ts_blog_fe
 ```
 
-The Docker dev container runs `npm install` on start, so restarting it is enough there.
+Install the tarball by path: the version stays 1.0.0, so a plain `npm install` keeps the old
+client. Installing it by path updates its integrity hash in `package-lock.json`, so commit that
+too (`npm ci` refuses a tarball that does not match). In Docker, run the same command with
+`docker compose exec dev`, then restart the dev server: webpack caches the old client.
 
 ---
 

@@ -5,6 +5,8 @@ export interface Paginated<T> {
     /** Opaque cursor for the next page; `null` when there are no more items. */
     next_cursor: string | null;
     per_page?: number;
+    /** Search results only: how many items match. */
+    total?: number;
   };
 }
 

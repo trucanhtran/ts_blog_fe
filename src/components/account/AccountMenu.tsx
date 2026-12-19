@@ -14,7 +14,7 @@ import { Avatar } from "@/components/ui/Avatar";
 import { ButtonLink } from "@/components/ui/Button";
 
 // import lib
-import { loginHref } from "@/lib/paths";
+import { loginHref, profileHref } from "@/lib/paths";
 
 /** Desktop top-bar account control: avatar + popover when signed in, "Đăng nhập" otherwise. */
 export const AccountMenu = () => {
@@ -91,7 +91,7 @@ export const AccountMenu = () => {
             </div>
           </div>
           <Link
-            href="/me"
+            href={profileHref(user.username)}
             onClick={() => setOpen(false)}
             className="flex h-11 items-center gap-3 rounded-xl px-3 text-[15px] font-semibold text-ink hover:bg-surface hover:text-ink"
           >

@@ -1,5 +1,7 @@
 import type { ComponentType } from "react";
 
+import { profileHref } from "@/lib/paths";
+
 import {
   BellIcon,
   CompassIcon,
@@ -26,8 +28,14 @@ export const NAV_ITEMS: readonly NavItem[] = [
   { key: "me", href: "/me", icon: UserIcon },
 ];
 
-export const isActivePath = (href: string, pathname: string | null): boolean => {
+/** `username` (the signed-in user's) also makes "/me" active on their own /u/<username>. */
+export const isActivePath = (
+  href: string,
+  pathname: string | null,
+  username?: string | null
+): boolean => {
   if (!pathname) return false;
+  if (href === "/me" && username && pathname === profileHref(username)) return true;
   if (href === "/") return pathname === "/";
   return pathname === href || pathname.startsWith(`${href}/`);
 };

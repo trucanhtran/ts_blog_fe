@@ -157,8 +157,7 @@
     "signedOut": "You're signed out.",
     "menuFor": "Account: {name}",
     "guestTitle": "Sign in to see your profile",
-    "guestBody": "Saving, liking and commenting need a Today Story account.",
-    "profileSoon": "A full profile with your notes arrives in the next update."
+    "guestBody": "Saving, liking and commenting need a Today Story account."
   },
   "detail": {
     "close": "Close",
@@ -258,5 +257,65 @@
         "count": "You can add up to {max} images; skipped {count}."
       }
     }
+  },
+  "profile": {
+    "share": "Share profile",
+    "editProfile": "Edit profile",
+    "linkCopied": "Profile link copied.",
+    "stats": {
+      "notes": "{count, plural, one {<b>{n}</b> note} other {<b>{n}</b> notes}}",
+      "likes": "{count, plural, one {<b>{n}</b> like} other {<b>{n}</b> likes}}"
+    },
+    "tabsLabel": "Profile content",
+    "tabs": {
+      "notes": "Notes · {count}",
+      "likes": "Liked"
+    },
+    "notesLabel": "Notes by {name}",
+    "empty": "No notes yet.",
+    "emptyOwn": "You haven't posted a note yet. Share your first experience!",
+    "emptyLikes": "You haven't liked any notes yet.",
+    "missingTitle": "User not found",
+    "missingBody": "Nobody goes by @{username}.",
+    "backHome": "Back to home",
+    "edit": {
+      "title": "Edit profile",
+      "close": "Close",
+      "changeAvatar": "Change photo",
+      "removeAvatar": "Remove photo",
+      "uploading": "Uploading…",
+      "bio": "Bio",
+      "bioPlaceholder": "A few lines about you: where you go, what you like…",
+      "cancel": "Cancel",
+      "save": "Save",
+      "saving": "Saving…",
+      "saved": "Profile updated.",
+      "avatarErrors": {
+        "type": "Only JPEG, PNG or WebP images.",
+        "size": "Images can be up to 10 MB.",
+        "upload": "Couldn't upload the photo, please try again."
+      }
+    }
+  },
+  "explore": {
+    "title": "Explore",
+    "topicTitle": "Topic: {topic}",
+    "resultsFor": "Results for “{query}”",
+    "noteCount": "{count, plural, one {{n} note} other {{n} notes}}",
+    "clear": "Clear search",
+    "tabsLabel": "Result type",
+    "tabs": {
+      "notes": "Notes",
+      "people": "People",
+      "topics": "Topics"
+    },
+    "topicsLabel": "Topics",
+    "related": "Related topics and people",
+    "seeTopic": "See notes in this topic",
+    "emptyNotes": "No notes match “{query}”.",
+    "emptyBrowse": "No notes here yet.",
+    "emptyPeople": "Nobody matches “{query}”.",
+    "emptyTopics": "No topics match “{query}”.",
+    "loadMore": "Load more"
   }
 }

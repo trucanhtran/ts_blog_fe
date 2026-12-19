@@ -42,6 +42,7 @@ export const makeAuth = (overrides: Partial<AuthContextValue> = {}): AuthContext
   signUp: reject,
   signOut: reject,
   refresh: reject,
+  setUser: () => undefined,
   ...overrides,
 });
 

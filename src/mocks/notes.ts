@@ -5,6 +5,7 @@
 import { mockApiError, mockDelay } from "@/mocks/delay";
 import { placeholderImageUrl } from "@/mocks/placeholder";
 import { topicItem } from "@/mocks/topics";
+import { matchesQuery } from "@/lib/search";
 import type { Paginated } from "@/types/api";
 import type {
   FeedTab,
@@ -18,7 +19,7 @@ import type {
 } from "@/types/note";
 import type { Author } from "@/types/user";
 
-const AUTHORS: Author[] = [
+export const MOCK_AUTHORS: Author[] = [
   { id: 1, username: "minhthu", name: "Minh Thư", avatar_url: null },
   { id: 2, username: "hoangnam", name: "Hoàng Nam", avatar_url: null },
   { id: 3, username: "linhchi", name: "Linh Chi", avatar_url: null },
@@ -82,7 +83,7 @@ const SEEDS: Seed[] = [
 const ROUNDS = 3;
 const BASE_TIME = Date.UTC(2026, 11, 18, 9, 0, 0);
 
-const authorById = new Map(AUTHORS.map((a) => [a.id, a]));
+const authorById = new Map(MOCK_AUTHORS.map((a) => [a.id, a]));
 
 interface MockNote {
   note: Note;
@@ -108,7 +109,7 @@ const buildMockNotes = (): MockNote[] => {
           topic: topicItem(topic),
           cover:
             ratio === null ? null : { url: null, width: 1080, height: Math.round(1080 * ratio) },
-          author: authorById.get(authorId) ?? AUTHORS[0],
+          author: authorById.get(authorId) ?? MOCK_AUTHORS[0],
           likes_count: Math.max(0, likes - round * 137),
           comments_count: Math.round(likes / 23),
           liked: id % 7 === 0,
@@ -146,6 +147,10 @@ export const registerMockUpload = (signedId: string, image: NoteImage): void => 
   uploads.set(signedId, image);
 };
 
+/** The image behind a mock upload id (for a mock avatar), if this tab uploaded it. */
+export const mockUploadUrl = (signedId: string): string | null =>
+  uploads.get(signedId)?.url ?? null;
+
 const RATIOS = [1.33, 1.25, 1, 1.5, 0.75, 1.2];
 
 const imagesFor = (note: Note): NoteImage[] => {
@@ -179,6 +184,13 @@ export interface MockPageParams {
   perPage?: number;
   tab?: FeedTab;
   topic?: Topic;
+  /** Search title and content, like GET /posts?q= (adds meta.total). */
+  q?: string;
+  /** Only this author's notes (their drafts too when `includeDrafts`). */
+  authorId?: number;
+  includeDrafts?: boolean;
+  /** Only notes the viewer liked. */
+  likedOnly?: boolean;
   /** Simulated network latency (ms). */
   delayMs?: number;
 }
@@ -194,12 +206,23 @@ export const getMockNotesPage = async ({
   perPage = 20,
   tab = "for_you",
   topic = "all",
+  q,
+  authorId,
+  includeDrafts = false,
+  likedOnly = false,
   delayMs = 350,
 }: MockPageParams = {}): Promise<Paginated<Note>> => {
   if (delayMs > 0) await new Promise((resolve) => setTimeout(resolve, delayMs));
 
+  const searching = Boolean(q?.trim());
   const pool = allNotes().filter(
-    (n) => n.note.published && matchesTab(n, tab) && (topic === "all" || n.topic === topic)
+    (n) =>
+      (n.note.published || (includeDrafts && n.note.author.id === authorId)) &&
+      matchesTab(n, tab) &&
+      (topic === "all" || n.topic === topic) &&
+      (!searching || matchesQuery(`${n.note.title} ${n.note.content}`, q!)) &&
+      (authorId === undefined || n.note.author.id === authorId) &&
+      (!likedOnly || withState(n.note).liked)
   );
   const offset = decodeCursor(cursor);
   const size = Math.min(100, Math.max(1, perPage));
@@ -208,7 +231,10 @@ export const getMockNotesPage = async ({
 
   return {
     data,
-    meta: { next_cursor: nextOffset < pool.length ? encodeCursor(nextOffset) : null },
+    meta: {
+      next_cursor: nextOffset < pool.length ? encodeCursor(nextOffset) : null,
+      ...(searching ? { total: pool.length } : {}),
+    },
   };
 };
 

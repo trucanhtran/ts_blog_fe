@@ -157,8 +157,7 @@
     "signedOut": "Bạn đã đăng xuất.",
     "menuFor": "Tài khoản: {name}",
     "guestTitle": "Đăng nhập để xem hồ sơ",
-    "guestBody": "Lưu note, thích và bình luận cần một tài khoản Today Story.",
-    "profileSoon": "Trang hồ sơ đầy đủ với các note của bạn sẽ có trong bản cập nhật tới."
+    "guestBody": "Lưu note, thích và bình luận cần một tài khoản Today Story."
   },
   "detail": {
     "close": "Đóng",
@@ -258,5 +257,65 @@
         "count": "Chỉ thêm được tối đa {max} ảnh, đã bỏ qua {count} ảnh."
       }
     }
+  },
+  "profile": {
+    "share": "Chia sẻ hồ sơ",
+    "editProfile": "Chỉnh sửa hồ sơ",
+    "linkCopied": "Đã sao chép liên kết hồ sơ.",
+    "stats": {
+      "notes": "<b>{n}</b> note",
+      "likes": "<b>{n}</b> lượt thích"
+    },
+    "tabsLabel": "Nội dung hồ sơ",
+    "tabs": {
+      "notes": "Note · {count}",
+      "likes": "Đã thích"
+    },
+    "notesLabel": "Note của {name}",
+    "empty": "Chưa có note nào.",
+    "emptyOwn": "Bạn chưa đăng note nào. Chia sẻ trải nghiệm đầu tiên nhé!",
+    "emptyLikes": "Bạn chưa thích note nào.",
+    "missingTitle": "Không tìm thấy người dùng",
+    "missingBody": "Không có ai dùng tên @{username}.",
+    "backHome": "Về trang chủ",
+    "edit": {
+      "title": "Chỉnh sửa hồ sơ",
+      "close": "Đóng",
+      "changeAvatar": "Đổi ảnh đại diện",
+      "removeAvatar": "Bỏ ảnh",
+      "uploading": "Đang tải ảnh…",
+      "bio": "Giới thiệu",
+      "bioPlaceholder": "Vài dòng về bạn: hay đi đâu, thích gì…",
+      "cancel": "Huỷ",
+      "save": "Lưu",
+      "saving": "Đang lưu…",
+      "saved": "Đã cập nhật hồ sơ.",
+      "avatarErrors": {
+        "type": "Chỉ nhận ảnh JPEG, PNG hoặc WebP.",
+        "size": "Ảnh tối đa 10 MB.",
+        "upload": "Chưa tải ảnh lên được, thử lại nhé."
+      }
+    }
+  },
+  "explore": {
+    "title": "Khám phá",
+    "topicTitle": "Chủ đề: {topic}",
+    "resultsFor": "Kết quả cho “{query}”",
+    "noteCount": "{count, plural, other {{n} note}}",
+    "clear": "Xoá từ khoá",
+    "tabsLabel": "Loại kết quả",
+    "tabs": {
+      "notes": "Note",
+      "people": "Người dùng",
+      "topics": "Chủ đề"
+    },
+    "topicsLabel": "Chủ đề",
+    "related": "Chủ đề và người dùng liên quan",
+    "seeTopic": "Xem các note trong chủ đề",
+    "emptyNotes": "Không có note nào khớp “{query}”.",
+    "emptyBrowse": "Chưa có note nào ở đây.",
+    "emptyPeople": "Không có ai khớp “{query}”.",
+    "emptyTopics": "Không có chủ đề nào khớp “{query}”.",
+    "loadMore": "Xem thêm"
   }
 }

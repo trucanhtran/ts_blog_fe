@@ -85,3 +85,18 @@ export const mockSignOut = async (): Promise<void> => {
   await mockDelay(150);
   write(null);
 };
+
+/** PATCH /me in mock mode: updates the stored user. */
+export const mockUpdateMe = async (
+  changes: Partial<Pick<CurrentUser, "name" | "username" | "bio" | "avatar_url">>
+): Promise<CurrentUser> => {
+  await mockDelay(400);
+  const user = read();
+  if (!user) throw mockApiError(401, { error: "Unauthorized" });
+  if (changes.username === "taken") {
+    throw mockApiError(422, { errors: ["Username has already been taken"] });
+  }
+  const next = { ...user, ...changes };
+  write(next);
+  return next;
+};

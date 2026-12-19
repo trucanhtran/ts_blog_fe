@@ -14,6 +14,7 @@ import {
   PostsApi,
   TopicsApi,
   UploadsApi,
+  UsersApi,
 } from "@ts-blog/api-client";
 
 import { apiRoot } from "@/lib/axios";
@@ -27,6 +28,7 @@ export const likesApi = new LikesApi(configuration, API_ORIGIN, apiRoot);
 export const commentsApi = new CommentsApi(configuration, API_ORIGIN, apiRoot);
 export const topicsApi = new TopicsApi(configuration, API_ORIGIN, apiRoot);
 export const uploadsApi = new UploadsApi(configuration, API_ORIGIN, apiRoot);
+export const usersApi = new UsersApi(configuration, API_ORIGIN, apiRoot);
 
 export type {
   Comment as ApiComment,

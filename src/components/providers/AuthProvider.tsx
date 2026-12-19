@@ -29,6 +29,8 @@ export interface AuthContextValue {
   signOut: () => Promise<void>;
   /** Re-read the session (GET /me). */
   refresh: () => Promise<void>;
+  /** Replace the signed-in user after an edit (PATCH /me). */
+  setUser: (user: CurrentUser) => void;
 }
 
 const missing = () => Promise.reject(new Error("AuthProvider is not mounted"));
@@ -40,6 +42,7 @@ export const AuthContext = createContext<AuthContextValue>({
   signUp: missing,
   signOut: missing,
   refresh: missing,
+  setUser: () => undefined,
 });
 
 export const useAuth = (): AuthContextValue => useContext(AuthContext);
@@ -102,7 +105,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   }, []);
 
   const value = useMemo(
-    () => ({ user, status, signIn, signUp, signOut, refresh }),
+    () => ({ user, status, signIn, signUp, signOut, refresh, setUser }),
     [user, status, signIn, signUp, signOut, refresh]
   );
 

@@ -39,7 +39,7 @@ export const SideRail = ({ notificationCount = 0 }: SideRailProps) => {
 
       <ul className="flex flex-col items-center gap-2">
         {NAV_ITEMS.map(({ key, href, icon: Icon }) => {
-          const active = isActivePath(href, pathname);
+          const active = isActivePath(href, pathname, user?.username);
           const label =
             key === "notifications" && notificationCount > 0
               ? t("notificationsUnread", { count: notificationCount })

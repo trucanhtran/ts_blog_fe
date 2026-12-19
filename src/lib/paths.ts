@@ -20,3 +20,16 @@ export const signupHref = (next?: string | null): string => {
 };
 
 export const noteHref = (id: number): string => `/notes/${id}`;
+
+export const profileHref = (username: string): string => `/u/${encodeURIComponent(username)}`;
+
+export type SearchTab = "notes" | "people" | "topics";
+
+/** `/explore?q=…&tab=…` (the notes tab and an empty query are left out). */
+export const searchHref = (query: string, tab: SearchTab = "notes"): string => {
+  const params = new URLSearchParams();
+  if (query.trim()) params.set("q", query.trim());
+  if (tab !== "notes") params.set("tab", tab);
+  const qs = params.toString();
+  return qs ? `/explore?${qs}` : "/explore";
+};
