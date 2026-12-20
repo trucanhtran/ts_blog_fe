@@ -1,0 +1,57 @@
+name: CI
+
+# Checks every pull request and every push to master. Vercel deploys master on its own
+# (Git integration); this workflow is what tells you a change is safe to merge.
+on:
+  pull_request:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  NEXT_TELEMETRY_DISABLED: "1"
+
+jobs:
+  checks:
+    name: Lint, type-check, test and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # Installs exactly what package-lock.json says, including the generated API client
+      # from vendor/ts-blog-api-client-*.tgz.
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Lint (ESLint)
+        run: npm run lint -- --max-warnings=0
+
+      - name: Formatting (Prettier)
+        run: npm run format:check
+
+      - name: Type-check
+        run: npm run typecheck
+
+      - name: Tests (Vitest)
+        run: npm test
+
+      # Same build Vercel runs. Mock mode keeps it independent of the live API.
+      - name: Build
+        run: npm run build
+        env:
+          NEXT_PUBLIC_USE_MOCKS: "true"

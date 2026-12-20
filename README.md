@@ -277,6 +277,18 @@ docker compose down
 
 On `git commit`, the **pre-commit** hook runs `npm run lint` — ESLint must pass, otherwise the commit is aborted. Run `npm test` yourself before pushing.
 
+## CI (GitHub Actions)
+
+`.github/workflows/ci.yml` runs on every pull request and every push to `master`, on Node 22:
+`npm ci`, ESLint with no warnings allowed, Prettier check, type-check, Vitest and a production
+build (mock mode). Run the same locally before opening a PR:
+
+```bash
+npm run lint -- --max-warnings=0 && npm run format:check && npm run typecheck && npm test && npm run build
+```
+
+Vercel still deploys `master` through its Git integration; merge only when CI is green.
+
 Hooks are installed when you run `npm install` (via the `prepare` script).
 
 ---
