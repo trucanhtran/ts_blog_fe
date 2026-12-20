@@ -37,7 +37,9 @@ npm run build               # production build, as Vercel runs it
 npm run format              # Prettier write
 ```
 
-Before every PR: `npm run lint && npm run typecheck && npm test && npm run build`.
+Before every PR, run what CI (`.github/workflows/ci.yml`) runs:
+`npm run lint -- --max-warnings=0 && npm run format:check && npm run typecheck && npm test && npm run build`.
+CI runs on every pull request and push to `master`; merge only when it is green.
 The API runs on port 3000 (see ts_blog_api); set `NEXT_PUBLIC_USE_MOCKS=false` and
 `NEXT_PUBLIC_API_URL=http://localhost:3000/api/v1` in `.env.local` to use it.
 

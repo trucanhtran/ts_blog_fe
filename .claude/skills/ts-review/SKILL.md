@@ -58,7 +58,7 @@ Read every changed file in full where the diff alone does not show enough contex
 ## 3. Run the checks
 
 ```bash
-npm run lint && npm run typecheck && npm test && npm run build
+npm run lint -- --max-warnings=0 && npm run format:check && npm run typecheck && npm test && npm run build
 ```
 
 If a check cannot run (for example Node is broken on the machine), say which ones you could
